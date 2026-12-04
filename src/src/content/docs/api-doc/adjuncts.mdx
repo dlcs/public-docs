@@ -293,8 +293,12 @@ POST https://api.dlcs.example/customers/2/spaces/5/images/b2921371x_0001.jp2/adj
 
 The response status code describes the aggregate outcome of the request — per-member results are not itemised. A multi-adjunct POST returns `201 Created` when every member was newly created, and `200 OK` when any member updated an existing adjunct; a `201` from this endpoint therefore always means everything in the request is new. (This follows [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110#section-15.3.2), which defines `201` as a request that resulted in "one or more new resources" being created.)
 
-<Aside type="caution">
-Adjuncts are not currently access-controlled. Adjuncts hosted by the platform are served openly at their `publicId` regardless of any `roles` on the parent asset, and no IIIF Auth services are emitted for them in generated manifests. Do not register content that must stay restricted as a hosted adjunct of a restricted asset. A `roles` property sent when creating an adjunct is ignored and not stored.
+<Aside type="note" title="Access control">
+An adjunct has no `roles` of its own: it inherits the [roles](../asset#roles) of its parent asset. A `roles` property sent when creating an adjunct is ignored and not stored.
+
+When the parent asset has roles, an adjunct hosted by the platform (one registered with an `origin`) is protected in the same way as the asset: a request to its `publicId` without a valid session returns `401`, successful responses carry `Cache-Control: private`, and generated manifests include a IIIF Authorization Flow 2.0 probe service on the adjunct wherever it is linked. Changing the roles of the asset changes the protection of all its hosted adjuncts.
+
+An adjunct registered with an `externalId` is not served by the platform, so the platform cannot protect it and emits no auth services for it. See [Access Control](../access-control).
 </Aside>
 
 <LinkCard

@@ -9,7 +9,7 @@ import { Aside } from '@astrojs/starlight/components';
 
 When you register an [Asset](../asset), the platform fetches it from its [origin](../asset#origin) and processes it: making image derivatives, thumbnails, transcodes and so on, according to the asset's [delivery channels](../delivery-channels). Some later changes to an asset require this work to be done again — the platform re-fetches the asset from origin and regenerates its outputs. This is *reprocessing* (also called *reingest*, as in the [reingest](../asset#reingest) endpoint).
 
-Other changes — metadata, access control — take effect immediately and do not require reprocessing.
+Other changes — metadata, and most access control changes — take effect immediately and do not require reprocessing.
 
 This page summarises which is which, and how the behaviour differs between the API operations that modify assets.
 
@@ -19,7 +19,7 @@ This page summarises which is which, and how the behaviour differs between the A
 |:---|:---|
 | PUT an asset | **Always reprocesses**, even if nothing changed in the body. A PUT is a re-process instruction: it replaces the asset, and the platform re-fetches from origin. Because PUT is also the create operation, the body must satisfy creation rules — [mediaType](../asset#mediatype) must be supplied on every PUT, not just the first. |
 | PATCH an asset | Reprocesses **only if** a change to a triggering property (see table below) is submitted. A PATCH that only touches non-triggering properties returns synchronously with no reprocessing. |
-| PATCH a space's [images collection](../space#images) (bulk) | **Never reprocesses** — the operation is synchronous, and triggering properties are rejected with 400 Bad Request. |
+| PATCH a space's [images collection](../space#images) (bulk) | Triggering properties are rejected with 400 Bad Request, so the operation does not normally reprocess. The one exception is [roles](../asset#roles): a member whose roles change between *some* and *none* is reprocessed, as described below. |
 | POST to [reingest](../asset#reingest) | Always reprocesses — this is the explicit manual instruction, for when the platform can't know the asset changed (e.g. the file at the same origin URL was replaced). |
 
 <Aside type="note">
@@ -36,6 +36,7 @@ Changing these properties triggers reprocessing (via PUT or single-asset PATCH):
 | [deliveryChannels](../asset#deliverychannels) | **Yes** | No | Changes what outputs the platform produces. |
 | [maxWidth](../asset#maxwidth) | **Yes** | No | Changes the sizes of generated derivatives — see [Size Restrictions](../size-restrictions). |
 | [openFullMax](../asset#openfullmax) | **Yes** | No | As maxWidth. |
+| [roles](../asset#roles) | **Only when the asset moves between having roles and having none** | Yes | Thumbnails are divided into open and access-controlled sets when the asset is processed, according to whether it has roles. Adding the first role to an open asset, or removing the last role from a restricted one, therefore reprocesses the asset so the thumbnails are regenerated. Changing *which* roles a restricted asset has does not: access control itself is applied at request time. |
 | [maxUnauthorised](../asset#maxunauthorised) | **Yes** (indirectly) | No | Deprecated. A submitted value is translated into [openFullMax](../asset#openfullmax) (and, for values ≥ 0 with no roles supplied, access is restricted as if a role were present) — so it behaves as a size-restriction change and reprocesses when the translated value differs from the stored one. Use maxWidth/openFullMax and roles directly instead. |
 
 Changing these properties never triggers reprocessing; they take effect immediately:
@@ -45,7 +46,6 @@ Changing these properties never triggers reprocessing; they take effect immediat
 | [string1](../asset#string1), [string2](../asset#string2), [string3](../asset#string3) | No | Yes | Metadata only. |
 | [number1](../asset#number1), [number2](../asset#number2), [number3](../asset#number3) | No | Yes | Metadata only. |
 | [tags](../asset#tags) | No | Yes | Metadata only. |
-| [roles](../asset#roles) | No | Yes | Access control is applied at request time, not baked into derivatives. |
 | [mediaType](../asset#mediatype) | No | Yes | Normally set at registration and required on every PUT. Changing it on a PATCH updates the stored value only — no outputs are regenerated. |
 
 These properties cannot be modified through the API at all:
@@ -57,5 +57,5 @@ These properties cannot be modified through the API at all:
 - [manifests](../asset#manifests) is writeable but maintained by the platform's IIIF Presentation component and should not be modified — see the caution on the [Asset](../asset#manifests) page.
 
 <Aside type="caution">
-Because a PUT always reprocesses, prefer PATCH for routine updates to metadata and access-control properties. Use PUT when you intend the asset to be re-fetched from origin and its outputs regenerated.
+Because a PUT always reprocesses, prefer PATCH for routine updates to metadata and access-control properties. When opening up or restricting many assets at once with a bulk PATCH of `roles`, expect the request to take longer, as each affected asset is reprocessed. Use PUT when you intend the asset to be re-fetched from origin and its outputs regenerated.
 </Aside>

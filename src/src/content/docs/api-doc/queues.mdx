@@ -144,7 +144,7 @@ This endpoint acts in the same way as `/customers/{customer}/queue`, but any bat
 
 `/customers/{customer}/queue/priority`
 
-A GET returns the priority queue's own CustomerQueue resource, with its counts. Batches sent to the priority queue will also be visible in the batch collections available on the main queue: [batches](#batches), [active](#active) and [recent](#recent). The only difference is that they will be picked up and processed sooner when sent to the priority queue - so a batch may appear sooner in [recent](#recent).
+A GET returns the priority queue's own CustomerQueue resource, with its own `@id` and its counts. Its `batches`, `active` and `recent` links point at the *shared* batch collections — batches submitted to the priority queue appear there alongside everything else. Batches sent to the priority queue will also be visible in the batch collections available on the main queue: [batches](#batches), [active](#active) and [recent](#recent). The only difference is that they will be picked up and processed sooner when sent to the priority queue - so a batch may appear sooner in [recent](#recent).
 
 | Method | Label | Expects | Returns | Status |
 |:---|:---|:---|:---|:---|
@@ -229,10 +229,6 @@ Deprecated. Retained for backwards compatibility with the previous platform ("De
 
 ## Adjunct Queue
 
-<Aside type="caution">
-  These features are still under development.
-</Aside>
-
 <Aside type="note">
 Unlike assets, adjuncts don't have a priority queue as there is no processing required.
 </Aside>
@@ -259,10 +255,14 @@ This supports most of the same functionality as asset queues but via the `/adjun
 
 | Method | Label | Expects | Returns | Status |
 |:---|:---|:---|:---|:---|
-| GET | View the queue | - | vocab:CustomerAdjunctQueue | 200 OK |
-| POST | Submit a collection of Adjuncts (vocab:Adjunct) and get a batch back | hydra:Collection | vocab:AdjunctBatch | 201 Created |
+| GET | View the queue | - | vocab:CustomerAdjunctQueue | 200 OK, 404 Not Found |
+| POST | Submit a collection of Adjuncts (vocab:Adjunct) and get a batch back | hydra:Collection | vocab:AdjunctBatch | 201 Created, 400 Bad Request, 404 Not Found |
 
-Unlike a POST to an asset's own `adjuncts` collection, each member submitted to the adjunct queue must say which asset it belongs to via its [`asset`](../adjuncts#asset) property — the fully qualified asset `@id` or the short form `customer/space/asset-id`. Members missing `asset`, referencing another customer's asset, or repeating an `asset`/`id` pair are rejected with `400 Bad Request`.
+Unlike a POST to an asset's own `adjuncts` collection, each member submitted to the adjunct queue must say which asset it belongs to via its [`asset`](../adjuncts#asset) property — the fully qualified asset `@id` or the short form `customer/space/asset-id`. Members missing `asset`, referencing another customer's asset, or repeating an `asset`/`id` pair are rejected with `400 Bad Request`. If any referenced asset does not exist the whole request is rejected with `404 Not Found`, and nothing is created.
+
+A member whose `asset` and `id` match an existing adjunct replaces that adjunct. The response is always `201 Created`, because the batch itself is always new.
+
+Adjuncts registered with an `externalId` need no processing, so they count as completed as soon as the batch is created; a batch made up only of external adjuncts is finished immediately.
 
 <LinkCard
   title="💻 Adjunct queue operations"
@@ -281,7 +281,7 @@ Number of total adjuncts in your queue, across all batches. This number decrease
 
 ### batchesWaiting
 
-Number of adjunct batches that are waiting to be processed. These are batches that have been submitted but are not yet [active](#active) - the platform has not yet started working on them.
+Number of adjunct batches that are waiting to be processed. These are batches that have been submitted but that the platform has not yet started working on — none of their adjuncts has completed or errored. They also appear in the [active](#active-1) collection, which holds every unfinished batch.
 
 | domain | range | readonly | writeonly |
 |:---|:---|:---|:---|
@@ -322,7 +322,7 @@ The returned collection allows you to page through all available batches, but pr
 
 ### active
 
-A link to a paged [Collection](../collections) of [Adjunct Batches](../batch#adjunct-batch) that are currently in process - that contain at least one adjunct still being worked on. When you submit a batch it won't be active immediately (there may be other jobs ahead of it). It becomes active as the platform processes it (is present in this collection), and then drops out of this collection once finished. It drops out regardless of the success of the batch.
+A link to a paged [Collection](../collections) of [Adjunct Batches](../batch#adjunct-batch) that have been submitted and have not yet finished. A batch is active from the moment you submit it — including while it is still waiting behind other jobs in the queue — and drops out of this collection once finished. It drops out regardless of the success of the batch.
 
 | domain | range | readonly | writeonly |
 |:---|:---|:---|:---|

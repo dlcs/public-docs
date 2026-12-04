@@ -24,6 +24,7 @@ A customer represents your account on the platform. You only have access to one 
     "defaultDeliveryChannels": "https://api.dlcs.example/customers/2/defaultDeliveryChannels",
     "namedQueries": "https://api.dlcs.example/customers/2/namedQueries",
     "queue": "https://api.dlcs.example/customers/2/queue",
+    "adjunctQueue": "https://api.dlcs.example/customers/2/adjunctQueue",
     "portalUsers": "https://api.dlcs.example/customers/2/portalUsers",
     "storage": "https://api.dlcs.example/customers/2/storage",
     "keys": "https://api.dlcs.example/customers/2/keys",
@@ -192,6 +193,40 @@ This request, POSTed to the endpoint, returns a hydra:Collection with two member
   title="💻 Asset queries on allImages"
   href="https://github.com/dlcs/public-docs/blob/main/dlcs-docs-client/p05_customer/all_images.py"
   description="GET queries using asset query syntax; POST queries using ID lists."
+/>
+
+## deleteImages
+
+Assets can be deleted individually with a `DELETE` on the asset's `@id`. To delete many assets in one request, across any of your spaces, POST a [collection](../collections) of asset `id`s to `/customers/{customer}/deleteImages`:
+
+```
+POST /customers/2/deleteImages
+{
+    "@context": "http://www.w3.org/ns/hydra/context.jsonld",
+    "@type": "Collection",
+    "member": [
+        { "id": "2/5/asset-one" },
+        { "id": "2/6/asset-two" }
+    ]
+}
+```
+
+Each `id` is the full asset identifier (`customer/space/asset`). The list must not be empty, must not contain duplicates, and is limited to 500 assets per request (platform-configurable). Assets in the list that do not exist are ignored; if *none* of them exist the response is `400 Bad Request`.
+
+This endpoint is not linked from the Customer resource.
+
+### HTTP operations
+
+| Method | Label | Expects | Returns | Status |
+|:---|:---|:---|:---|:---|
+| POST | Delete the listed assets | 🔗 hydra:Collection | - | 204 No Content, 400 Bad Request |
+
+The equivalent for adjuncts is [deleteAdjuncts](../adjuncts#deleting-multiple-adjuncts).
+
+<LinkCard
+  title="💻 Delete multiple assets"
+  href="https://github.com/dlcs/public-docs/blob/main/dlcs-docs-client/p05_customer/delete_images.py"
+  description="Register two assets, delete both with one POST, and see them return 404"
 />
 
 
@@ -407,6 +442,31 @@ See [Queues](../queues) for details.
   title="💻 Customer Queue"
   href="https://github.com/dlcs/public-docs/blob/main/dlcs-docs-client/p05_customer/customer_queue.py"
   description="Inspect your customer-specific queue to see what's processing. Add new work to the queue."
+/>
+
+## adjunctQueue
+
+The Customer's queue for registering [adjuncts](../adjuncts) in bulk. As with the asset queue, you can query the status of batches you have submitted and POST new batches.
+
+| domain | range | readonly | writeonly |
+|:---|:---|:---|:---|
+| vocab:Customer | 🔗 vocab:CustomerAdjunctQueue | True | False |
+
+See [Adjunct Queue](../queues#adjunct-queue) for details.
+
+### HTTP operations
+
+`/customers/{customer}/adjunctQueue`
+
+| Method | Label | Expects | Returns | Status |
+|:---|:---|:---|:---|:---|
+| GET | Returns the adjunct queue resource | - | vocab:CustomerAdjunctQueue | 200 OK, 404 Not Found |
+| POST | Submit a [collection](../collections) of adjuncts and get a batch back. | 🔗 hydra:Collection (of vocab:Adjunct) | vocab:AdjunctBatch | 201 Created, 400 Bad Request, 404 Not Found |
+
+<LinkCard
+  title="💻 Adjunct queue operations"
+  href="https://github.com/dlcs/public-docs/blob/main/dlcs-docs-client/p08_queue/get_and_post_adjunct_queue.py"
+  description="GET the adjunct queue status and POST adjuncts to the queue"
 />
 
 ## portalUsers

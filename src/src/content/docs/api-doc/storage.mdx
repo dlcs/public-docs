@@ -42,8 +42,7 @@ Space-level storage:
     "totalSizeOfThumbnails": 2734502,
     "numberOfStoredAdjuncts": 1,
     "totalSizeOfStoredAdjuncts": 84210,
-    "lastCalculated": "2026-02-23T01:00:44.4742490Z",
-    "storagePolicy": "https://api.dlcs.example/storagePolicies/default"
+    "lastCalculated": "2026-02-23T01:00:44.4742490Z"
 }
 ```
 
@@ -61,7 +60,7 @@ Space-level storage:
 
 ### storagePolicy
 
-A link to the `StoragePolicy` resource that governs the maximum storage permitted for this Customer. This property is present on both customer-level and space-level storage responses.
+A link to the `StoragePolicy` resource that governs the maximum storage permitted for this Customer. This property is present only on customer-level storage responses — storage policies apply to the whole Customer, not to individual spaces.
 
 | domain | range | readonly | writeonly |
 |:---|:---|:---|:---|

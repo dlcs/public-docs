@@ -91,7 +91,7 @@ def purge_pdf():
     so that the next request regenerates it. There is no equivalent for zip."""
     path = f"/customers/{settings.IIIF_CS_CUSTOMER_ID}/resources/pdf/{named_query_name}?args={p1_p2}"
     r = delete_resource(path)
-    print(f"DELETE pdf resource returned: {r.json()}")
+    print(f"DELETE pdf resource returned status: {r.status_code}")
     print()
 
 
@@ -120,7 +120,7 @@ if __name__ == '__main__':
     get_pdf()
     get_control_file("pdf")
 
-    # Expected: 200 OK with a {"success": true} body
+    # Expected: 204 No Content
     purge_pdf()
 
     # Expected: DELETE 204 No Content

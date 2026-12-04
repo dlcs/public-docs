@@ -17,7 +17,7 @@ There are currently four delivery channels.
 
 | alias | description |
 | :------------ | :--------- |
-| iiif-img | Generates a "level 2+" dynamic image service, allowing arbitrary regions and sizes, upscaling, and multiple formats and qualities. |
+| iiif-img | Generates a "level 2+" dynamic image service, allowing arbitrary regions and sizes, and multiple formats and qualities. Upscaling is available unless the deployment has turned it off (see [Size Restrictions](../size-restrictions#upscaling)). |
 | thumbs | Generates a "level 0" static image service, with a `sizes` property that provides the configured sizes. This service does not support tiled deep zoom - it has no `tiles` property. |
 | iiif-av | Generates one or more transcoded derivatives, according to the policy you specify. |
 | file | Serves the original file. |
