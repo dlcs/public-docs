@@ -149,11 +149,12 @@ def get_iiif_resource(path: str, extras: bool = True):
     return r
 
 
-def put_iiif_resource(path: str, resource: any, etag: str = None):
+def put_iiif_resource(path: str, resource: any, etag: str = None, extras: bool = True):
     """PUT to the IIIF Presentation API. Pass etag (from a previous GET) when
-    updating an existing resource; leave it out when creating one."""
+    updating an existing resource; leave it out when creating one.
+    extras=False omits the Show-Extras header, for a write to a hierarchical URL."""
     np = normalise_iiif_path(path)
-    headers = {**PRESENTATION_HEADERS, "Content-Type": "application/json"}
+    headers = {**(PRESENTATION_HEADERS if extras else BASIC_AUTH_HEADER), "Content-Type": "application/json"}
     if etag:
         headers["If-Match"] = etag
     print("-------------------------------------------")
@@ -164,9 +165,11 @@ def put_iiif_resource(path: str, resource: any, etag: str = None):
     return r
 
 
-def post_iiif_resource(path: str, resource: any):
+def post_iiif_resource(path: str, resource: any, extras: bool = True):
+    """POST to the IIIF Presentation API.
+    extras=False omits the Show-Extras header, for a write to a hierarchical URL."""
     np = normalise_iiif_path(path)
-    headers = {**PRESENTATION_HEADERS, "Content-Type": "application/json"}
+    headers = {**(PRESENTATION_HEADERS if extras else BASIC_AUTH_HEADER), "Content-Type": "application/json"}
     print("-------------------------------------------")
     print(f"POST {np}")
     print(resource)

@@ -88,3 +88,29 @@ The platform sets at most one value for any given header key on a response, even
 2. Header matches the asset's space, but has no `role`
 3. Header has no `space`, but matches one of the asset's roles
 4. Header matches both the asset's space and one of its roles
+
+## Download filenames
+
+A browser saves a IIIF image under the last element of its URL, which is almost always `default.jpg`. To give downloaded images a meaningful name, add the query parameter `filename={id}` to an image request:
+
+```
+GET /iiif-img/99/5/my-asset/full/max/0/default.jpg?filename={id}
+Host: dlcs.example
+```
+
+The response then carries a `Content-Disposition` header that makes the browser save the image as a file named after the asset:
+
+```
+Content-Disposition: attachment; filename=99_5_my-asset.jpg
+```
+
+- The name is `{customer}_{space}_{asset}`, with any `/` in the asset identifier replaced by `_`, followed by the format of the image request (`.jpg`, `.png` and so on).
+- `{id}` (case-insensitive) is the only supported value. The braces may be URL-encoded (`?filename=%7Bid%7D`). Any other value is ignored and the response has no `Content-Disposition` header.
+- The parameter applies to `/iiif-img/` image requests only, not to `info.json`, `/thumbs/`, `/file/` or `/iiif-av/`.
+- It takes precedence over a `Content-Disposition` custom header that would otherwise apply to the response.
+
+<LinkCard
+  title="💻 Download filenames"
+  href="https://github.com/dlcs/public-docs/blob/main/dlcs-docs-client/p19_custom_headers/download_filename.py"
+  description="Request an image with and without ?filename={id} and compare the Content-Disposition header"
+/>

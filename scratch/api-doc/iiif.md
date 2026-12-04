@@ -2277,3 +2277,53 @@ Wire fixture: `s7-captures/sc-*.json` (storage collection + 5 mixed children, ke
 > and below. The team handles the counter bug separately; note #668 sits in the iiif-presentation repo but
 > the offending code is protagonist's, so the reference may move. Historical corrupt-era captures kept
 > (mfa-create-response.json).
+
+---
+
+## Session 8 (2026-12-04) — the 0.11 / 0.12 coordinated revision (source-verified against tags v0.11.0 / v0.12.0)
+
+The 0.11 watch-list above is now applied to the live pages. Everything below was verified by reading
+the released code; wire status is recorded in `scratch/hygiene-sprint/session-8-log.md`.
+
+Replaced live text (iiif.mdx "Writing resources", v0.10.0 wording), preserved:
+
+> You can create a IIIF resource in two ways:
+>
+> - **PUT to the flat URL**, choosing the flat identifier yourself: `PUT /99/manifests/my-identifier` or
+>   `PUT /99/collections/my-identifier`. The body must carry the resource's `slug` and `parent` (the parent
+>   may be given in **either** of its two URL forms — flat or hierarchical — and the platform resolves it
+>   and attaches the resource at the right point in the hierarchy).
+> - **POST to the parent**, letting the platform mint the flat identifier for you. The newly minted URL is
+>   returned in the `Location` header.
+>
+> The request URL determines which resource you are addressing — an `id` property in the request body is
+> ignored.
+
+Other replaced statements: "(currently `200` for Collections)" (two places); "every write operation
+(POST, PUT, DELETE) requires [Show-Extras]"; iiif-collections "There is no `Location` header on a PUT
+response — you chose the URL"; "`publicId` is not settable; it is read-only, and ignored if supplied";
+recipe caution "As of v0.10.0 the PDF ... is generated but not yet linked from the public Manifest".
+
+Code citations (iiif-presentation v0.12.0):
+- Hierarchical POST/PUT: `API/Features/Storage/StorageController.cs` (`PostHierarchical`, `PutHierarchical`;
+  no `[RequireShowExtras]`). Flat routes still `[RequireShowExtras]` (#648 open).
+- Agreement rules and messages: `API/Helpers/ParentSlugParser.cs`, `API/Features/Common/Helpers/UpsertErrorHelper.cs`.
+- Body `id`: `API/Helpers/RequestIdResolver.cs` (+ `RequestIdResolverX.ResolveAndValidate`; `IdAlreadyExists` 409
+  in `CollectionWriteService`/`ManifestWriteService`).
+- Slug characters: `ApiSettings.AllowedSlugCharacters = "^[a-zA-Z0-9._:-]+$"`.
+- 201 + Location on every create: `ControllerBaseX.ModifyResultToHttpResult` → `PresentationWithLocationHeader`
+  (Location = the response body's `id`).
+- Plain-IIIF responses: `HierarchicalCollectionResponse`, `HierarchicalManifestResponse`.
+- choiceOrder rules: `PresentationManifestValidator`.
+- Expanded `items` (#670): `CollectionConverter.AddExpandedProperties` (flat/API view only; also search results).
+- Text-service links (#678): `Services/TextServices/TextManifestAugmentor.cs`; link shapes from text-services
+  v2.0.0 `TextAugmentedRequest.cs` / `SearchApiRoutes.cs`. Only SearchService2 is merged (v1 search dropped).
+- Auth services in stored manifests (0.12): `Services/Manifests/ManifestMerger.cs`.
+
+New gotcha found in the code (documented on the live pages): a round-tripped API view carries `publicId`,
+so a rename/move PUT must drop or update it, else 400 SlugMustMatchPublicId / ParentMustMatchPublicId.
+
+Still NOT documented (develop-only or unverified): legacy-host behaviour (301/308 for anonymous requests,
+`Deprecation`/`Link`/`Sunset` headers for authorised ones — `LegacyHostRedirectMiddleware`; activation of
+`iiif.*` on stage is a deployment step), figures / all-text manifest-level annotation pages, SVG, manifest
+tags/behavior columns, modified-date ordering.

@@ -205,7 +205,7 @@ with accompanying `contextualizing` annotations giving each hit's surrounding te
 Indexing is not the only thing the text pipeline does with your ALTO: it also builds a **PDF of the whole Manifest with an embedded text layer** — the page images with your OCR behind them, so the PDF itself is selectable and searchable. It is linked from the public Manifest as a `rendering`, ready for a "Download PDF" button in your viewer or site.
 
 <Aside type="caution">
-As of v0.10.0 the PDF (and the raw extracted text, and word/line-level annotation pages) is **generated but not yet linked from the public Manifest**. The links will be added in an upcoming release. The code sample uses private knowledge of what the exposed linkes will be.
+The PDF (and the raw extracted text, and word/line-level annotation pages) is **generated but not yet linked from the public Manifest** on every deployment: the links appear once the platform's text services are at version 2.0 or later.
 </Aside>
 
 ## Starting from an existing manifest

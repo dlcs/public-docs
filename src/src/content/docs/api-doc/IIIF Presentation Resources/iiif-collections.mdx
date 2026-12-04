@@ -81,30 +81,50 @@ Both the API view and the public view of a Storage Collection are valid IIIF Col
             "id": "https://iiif.dlcs.example/99/collections/wvdx22gecu7e",
             "type": "Collection",
             "label": {"en": ["14th Century"]},
-            "behavior": ["public-iiif", "storage-collection"]
+            "behavior": ["public-iiif", "storage-collection"],
+            "slug": "14th-century",
+            "created": "2026-09-09T13:32:41Z",
+            "modified": "2026-09-09T13:32:41Z",
+            "createdBy": "Admin"
         },
         {
             "id": "https://iiif.dlcs.example/99/collections/mfstw2c3fyty",
             "type": "Collection",
             "label": {"en": ["15th Century"]},
-            "behavior": ["public-iiif", "storage-collection"]
+            "behavior": ["public-iiif", "storage-collection"],
+            "slug": "15th-century",
+            "created": "2026-09-09T13:32:41Z",
+            "modified": "2026-09-09T13:32:41Z",
+            "createdBy": "Admin"
         },
         {
             "id": "https://iiif.dlcs.example/99/collections/nrbew3hg67dz",
             "type": "Collection",
             "label": {"en": ["Working files"]},
-            "behavior": ["storage-collection"]
+            "behavior": ["storage-collection"],
+            "slug": "working-files",
+            "created": "2026-09-09T13:32:41Z",
+            "modified": "2026-09-09T13:32:41Z",
+            "createdBy": "Admin"
         },
         {
             "id": "https://iiif.dlcs.example/99/collections/pqcfx4jh78ea",
             "type": "Collection",
             "label": {"en": ["Highlights"]},
-            "behavior": ["public-iiif"]
+            "behavior": ["public-iiif"],
+            "slug": "highlights",
+            "created": "2026-09-09T13:32:41Z",
+            "modified": "2026-09-09T13:32:41Z",
+            "createdBy": "Admin"
         },
         {
             "id": "https://iiif.dlcs.example/99/manifests/gb799m5z",
             "type": "Manifest",
-            "label": {"en": ["MS 125"]}
+            "label": {"en": ["MS 125"]},
+            "slug": "ms-125",
+            "created": "2026-09-09T13:34:03Z",
+            "modified": "2026-09-09T13:34:03Z",
+            "createdBy": "Admin"
         }
     ]
 }
@@ -119,6 +139,8 @@ The API Storage Collection has one or two additional [behavior](https://iiif.io/
 
 Notice the `behavior` values on the entries in `items` above: you can tell the three kinds of child apart — Storage Collections, IIIF Collections (no `storage-collection` behavior) and Manifests (no `behavior` at all).
 
+In the API view, each entry in `items` also carries `slug`, `created` and `modified`, plus `createdBy` and `modifiedBy` when they have a value — enough to draw a file-browser style listing of a Storage Collection without requesting each child. The entries in [search results](#searching-your-collections) carry the same properties. The public view has none of them: its `items` are plain IIIF references with the hierarchical `id`, `type` and `label`.
+
 ### Navigation properties
 
 The API Storage Collection has properties that govern the resource's location in the hierarchy, and therefore the public URL of the Collection — `slug`, `parent` and `publicId`, as introduced on the [parent page](../iiif#urls-hierarchical-and-flat). The hierarchical URL is composed of path elements provided by the resource's `slug`, its parent's slug, and so on up to the root.
@@ -132,7 +154,7 @@ For Storage Collections, IIIF Collections and Manifests returned by the platform
 For resources supplied to the platform by POST and PUT:
 
 - `parent` may be the hierarchical form or the flat form.
-- `publicId` is not settable; it is read-only, and ignored if supplied.
+- `publicId` may be supplied **instead of** `slug` and `parent`: the platform derives both from it. If you supply it alongside them, they must agree — see [the agreement rule](../iiif#when-the-body-and-the-url-both-say-where-a-resource-lives).
 
 ### Counts and modification metadata
 
@@ -221,7 +243,7 @@ GET /99/collections/d44eeb7a?orderByDescending=created
 
 ## Creating, updating and deleting
 
-The write semantics — credentials plus the Show-Extras header, the If-Match rules, and the [Operations table](../iiif#operations) — are described on the parent page. For Collections specifically:
+The write semantics — credentials, the Show-Extras header for flat URLs, the If-Match rules, and the [Operations table](../iiif#operations) — are described on the parent page. For Collections specifically:
 
 ### Creating with a minted identifier
 
@@ -252,9 +274,33 @@ PUT /99/collections/my-flat-identifier
 Host: iiif.dlcs.example
 ```
 
-There is no `Location` header on a PUT response — you chose the URL. To create a Collection *inside* another one, use exactly the same operations with the `parent` set to the containing Collection (in either of its URL forms) — and the same goes for every level of the hierarchy.
+A creating PUT returns `201 Created`, and its `Location` header simply repeats the URL you chose. To create a Collection *inside* another one, use exactly the same operations with the `parent` set to the containing Collection (in either of its URL forms) — and the same goes for every level of the hierarchy.
 
-Notes that apply to both forms of create:
+### Creating at a hierarchical URL
+
+You can also write to the hierarchical URL directly, with no `slug` or `parent` in the body and without the Show-Extras header — see [Hierarchical writes](../iiif#hierarchical-writes). The path says where the Collection goes:
+
+```
+PUT /99/my-first-storage-collection/letters
+Host: iiif.dlcs.example
+```
+```json
+{
+    "type": "Collection",
+    "behavior": ["storage-collection", "public-iiif"],
+    "label": {"en": ["Letters"]}
+}
+```
+
+This creates a Storage Collection with the slug `letters` inside `my-first-storage-collection`, and the platform mints its flat identifier. The response is plain IIIF, not the API view; request the same URL with the Show-Extras header to be redirected to the flat URL.
+
+<LinkCard
+  title="💻 Hierarchical writes"
+  href="https://github.com/dlcs/public-docs/blob/main/dlcs-docs-client/p22_iiif/hierarchical_writes.py"
+  description="PUT and POST plain IIIF to hierarchical URLs; find the minted flat identifier; the agreement rule"
+/>
+
+Notes that apply to all forms of create:
 
 - The `storage-collection` behavior tells the platform that you are creating a Storage Collection and not a regular IIIF Collection.
 - An `items` property supplied for a Storage Collection is ignored — `items` is always generated by the platform.
@@ -267,6 +313,8 @@ Updates are whole-resource PUTs with `If-Match`. For a Storage Collection you ca
 
 - changing `slug` renames the Collection;
 - changing `parent` moves it.
+
+If the body you PUT also carries `publicId` (as an API view you fetched does), update or remove it: a `publicId` that no longer agrees with the `slug` and `parent` is a `400 Bad Request`.
 
 Changing either will change the public URL of the Collection — **and the public URLs of all child and descendant resources, Collections and Manifests, below it in the hierarchy**. The old URLs return 404; the flat URLs of every affected resource are unchanged. This is how you _move_ a resource.
 

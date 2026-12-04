@@ -232,3 +232,43 @@ Once this process has finished, the result would be:
     ]
 }
 ```
+
+
+---
+
+## Session 8 (2026-12-04) — PARKED: text, PDF and transcription links (#678)
+
+Source-verified in iiif-presentation v0.11.0+ (`TextManifestAugmentor.AddRendering` / `AddCanvasAnnotations`)
+and text-services v2.0.0 (`TextAugmentedRequest.cs`), but **not present on the wire on stage** on 2026-12-04
+(stage = iiif-presentation 0.11.0; public manifests from the text pipeline had a SearchService2 but
+`rendering: null` and no canvas `annotations` — the deployed text-services evidently predates the links).
+Promote to pipelines.mdx (before the closing "Deleting the Manifest" sentence) and replace the recipe's
+caution once a public manifest on stage shows the links; then confirm the example ids from the wire.
+
+### Text, PDF and transcription links
+
+The same pipeline run produces more than a search index, and the public Manifest links to each product:
+
+- a Manifest-level `rendering` for the **plain text** of the whole work (`"format": "text/plain"`, label "View as plain text");
+- a Manifest-level `rendering` for a **PDF with an embedded text layer** (`"format": "application/pdf"`, label "Download as PDF") — only when the Manifest has image canvases;
+- on each canvas that has text, two `annotations` references: a **line-level** and a **word-level** transcription `AnnotationPage`.
+
+```json
+"rendering": [
+    {
+        "id": "https://dlcs.example/rendering/pdf/v1/99/iiif/ms-125",
+        "type": "Text",
+        "label": {"en": ["Download as PDF"]},
+        "format": "application/pdf"
+    },
+    {
+        "id": "https://dlcs.example/text/v1/99/iiif/ms-125",
+        "type": "Text",
+        "label": {"en": ["View as plain text"]},
+        "format": "text/plain"
+    }
+]
+```
+
+A `rendering`, `service` or `annotations` entry you authored yourself is kept; the platform only adds entries whose `id` is not already present.
+
