@@ -126,6 +126,15 @@ Because the API view lives at the **flat** URL and the public view is canonical 
 
 So each resource has two URLs and two views, and the platform steers each kind of client to the right place. Clients that follow redirects (as browsers and most HTTP libraries do by default) can use either URL form.
 
+### The legacy hostname
+
+The IIIF Presentation API was previously served from a `presentation-api.*` hostname, and is now served from `iiif.*`, the hostname used throughout these pages. Where the change has been enabled for your deployment, the old hostname behaves as follows:
+
+- A request **without** an `Authorization` header is redirected to the same path on the new hostname: `301 Moved Permanently` for a GET, `308 Permanent Redirect` for a POST, PUT or DELETE.
+- A request **with** an `Authorization` header is not redirected, because HTTP clients drop credentials when they follow a redirect to another host. It is processed as normal, and the `id` values in the response use the new hostname. The response carries a `Deprecation` header and a `Link` header with `rel="successor-version"` naming the equivalent URL on the new hostname, and may carry a `Sunset` header giving the date after which the old hostname stops accepting requests.
+
+Use the `iiif.*` hostname for all new work.
+
 <LinkCard
   title="💻 URL forms and the Show-Extras header"
   href="https://github.com/dlcs/public-docs/blob/main/dlcs-docs-client/p22_iiif/url_forms.py"

@@ -90,3 +90,12 @@ latest tags (1.15.3 / 0.12.0); anything first shipped after those versions is so
 - Named-query PDF 500: to be checked; the PDF service (fireball) may be missing from the stage startup script.
 - Presentation host: `iiif.*` is right; `presentation-api.*` is kept for backwards compatibility.
 - PO (Tom): keep the 1.15.x / 0.12 source-verified content in the PR.
+
+### Follow-up (2026-12-04, later)
+- Legacy hostname behaviour documented on iiif.mdx (`### The legacy hostname`) from the stage wire results
+  above. NB the header is `Deprecation` (RFC 9745); the October announcement says `Deprecated`.
+- IIIF samples re-run with `.env` pointing at `iiif.*`: url_forms, manifest_lifecycle, hierarchical_writes,
+  collection_lifecycle all green.
+- asset-queries.mdx caution re-checked against v1.15.3 `AssetFilter`: still accurate (no tags / roles / id
+  filters), left in place. `deleteFrom` stays undocumented per the session-5 PO ruling.
+- #677 repro comment posted on the issue.
