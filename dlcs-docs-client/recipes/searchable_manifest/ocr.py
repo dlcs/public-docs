@@ -5,9 +5,9 @@ text-generating process - a different OCR engine, HTR, a vision model, an
 existing METS-ALTO archive - replace the body of generate_alto() with anything
 that returns METS-ALTO XML for a page image.
 
-ALTO is what feeds the platform's text pipeline: search, autocomplete and the
-searchable PDF are built from ALTO word positions. (A plain-text adjunct will
-display as an annotation, but is not indexed.)
+ALTO is what feeds the platform's text pipeline here: search, autocomplete and
+the searchable PDF are built from its word positions. (hOCR is indexed too. A
+plain-text adjunct is served with the asset, but is not indexed.)
 
 As written, this uses Tesseract, which emits ALTO natively:
 

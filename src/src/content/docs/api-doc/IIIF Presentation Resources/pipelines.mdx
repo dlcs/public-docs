@@ -14,7 +14,7 @@ Currently one pipeline is available — the Manifest **text** pipeline, describe
 
 ## The Manifest text pipeline
 
-A [stored IIIF Manifest](../iiif-manifests) can ask the platform to index the text associated with its assets — their ALTO [Adjuncts](../adjuncts) — for search. (Only ALTO is indexed: a plain-text adjunct is served alongside the asset but does not feed the search index.) Supply the `pipeline` property on the Manifest create or update:
+A [stored IIIF Manifest](../iiif-manifests) can ask the platform to index the text associated with its assets — their ALTO or hOCR [Adjuncts](../adjuncts) — for search. (hOCR is recognised from an adjunct `mediaType` that contains `hocr`, such as `text/vnd.hocr+html`, or a `label` that includes the word "hOCR". A plain-text adjunct is served alongside the asset but does not feed the search index.) Supply the `pipeline` property on the Manifest create or update:
 
 ```json
 "pipeline": [
@@ -61,6 +61,62 @@ When text has been indexed, the public Manifest's `@context` gains the IIIF Cont
     }
 ]
 ```
+
+### Text, PDF and transcription links
+
+The same pipeline run produces more than a search index, and the public Manifest links to each product:
+
+- a Manifest-level `rendering` for a **PDF with an embedded text layer**: the page images with the text behind them, so the PDF is selectable and searchable;
+- a Manifest-level `rendering` for the **plain text** of the whole work;
+- on each Canvas that has text, two `annotations` references: a **line-level** and a **word-level** transcription.
+
+```json
+"rendering": [
+    {
+        "id": "https://dlcs.example/rendering/pdf/v1/99/iiif/ms-125",
+        "type": "Text",
+        "label": {"en": ["Download as PDF"]},
+        "format": "application/pdf"
+    },
+    {
+        "id": "https://dlcs.example/text/v1/99/iiif/ms-125",
+        "type": "Text",
+        "label": {"en": ["View as plain text"]},
+        "format": "text/plain"
+    }
+]
+```
+
+The transcription references on a Canvas are numbered by the Canvas's position in the Manifest, starting at 0:
+
+```json
+"annotations": [
+    {
+        "id": "https://dlcs.example/annotations/lines/v1/0/99/iiif/ms-125",
+        "type": "AnnotationPage",
+        "label": {"en": ["Line-level transcription"]}
+    },
+    {
+        "id": "https://dlcs.example/annotations/words/v1/0/99/iiif/ms-125",
+        "type": "AnnotationPage",
+        "label": {"en": ["Word-level transcription"]}
+    }
+]
+```
+
+Each is an `AnnotationPage` of `supplementing` annotations, one per line or word, with the text as a `TextualBody` and the region of the Canvas as the target:
+
+```json
+{
+    "id": "https://dlcs.example/annotations/words/v1/0/99/iiif/ms-125/anno/0",
+    "type": "Annotation",
+    "motivation": "supplementing",
+    "body": {"type": "TextualBody", "value": "Energy", "format": "text/plain"},
+    "target": "https://iiif.dlcs.example/99/canvases/kym92uxhoeabb7w8dv509j#xywh=1330,64,496,170"
+}
+```
+
+A Canvas with no text (a blank page, for example) gets no `annotations`.
 
 [Deleting the Manifest](../iiif-manifests#deleting-a-manifest) also removes these text-search artefacts.
 
