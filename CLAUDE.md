@@ -100,6 +100,7 @@ Recipes are end-to-end workflow walkthroughs (as opposed to the per-resource api
 - Code lives in `dlcs-docs-client/recipes/{recipe_name}/` (snake_case, a Python package): numbered step scripts run as modules from `dlcs-docs-client`, e.g. `python -m recipes.searchable_manifest.step_01_register_assets`; shared values in `recipe_settings.py`; the same `iiif_cs.py`/`settings.py` helpers and simplicity rules as the p{N} samples.
 - Recipe fixtures (images, ALTO, etc.) are committed under `src/public/doc_fixtures/recipes/{name}/` and fetched by the scripts from the **published site** (`https://dlcs.github.io/public-docs/doc_fixtures/...`), so recipes run without the reader staging anything. Before a recipe's branch is merged, override with the `RECIPE_FIXTURE_BASE` env var pointing at the branch's raw.githubusercontent.com URL.
 - Recipes state everything as verified wire behaviour, same as api-doc pages; known platform gaps get a removable caution `Aside` citing the tracking issue.
+- Exception: a **provisional** recipe (first: `ocr-for-existing-manifest`, 2026-12-04, code in `recipes/ocr_existing_manifest/`) is a design draft that may show proposed, not-yet-working API. It must carry a `Provisional` sidebar badge and a caution `Aside` at the top naming the tracking issues, and every step must say whether it *works today* or is *proposed*.
 
 ## Resource conventions
 
