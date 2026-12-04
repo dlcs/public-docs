@@ -28,7 +28,7 @@ An asset whose only delivery channel is `none` is never sent for processing: the
 
 ## Reprocessing by property
 
-Changing these properties triggers reprocessing (via PUT or single-asset PATCH):
+Changing these properties triggers reprocessing, via PUT or single-asset PATCH. A bulk PATCH rejects all of them except `roles`, which it accepts and which can reprocess the affected assets (see the `roles` row):
 
 | Property | Triggers reprocessing | May be set in bulk PATCH | Notes |
 |:---|:---|:---|:---|

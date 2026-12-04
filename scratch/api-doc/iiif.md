@@ -2323,6 +2323,9 @@ Code citations (iiif-presentation v0.12.0):
 New gotcha found in the code (documented on the live pages): a round-tripped API view carries `publicId`,
 so a rename/move PUT must drop or update it, else 400 SlugMustMatchPublicId / ParentMustMatchPublicId.
 
+(Legacy-host behaviour WAS documented later the same day, on iiif.mdx "The legacy hostname", after it was
+observed on stage — ignore its mention in the list below.)
+
 Still NOT documented (develop-only or unverified): legacy-host behaviour (301/308 for anonymous requests,
 `Deprecation`/`Link`/`Sunset` headers for authorised ones — `LegacyHostRedirectMiddleware`; activation of
 `iiif.*` on stage is a deployment step), figures / all-text manifest-level annotation pages, SVG, manifest

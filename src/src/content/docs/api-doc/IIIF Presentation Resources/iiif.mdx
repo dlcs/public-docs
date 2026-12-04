@@ -291,7 +291,7 @@ All operations except the public GETs require credentials, and **every write to 
 | GET | hierarchical | yes | — | redirect to flat | 303 | 404 |
 | GET | flat | yes | (`If-None-Match`) | API view + `ETag` | 200, 304 | 401, 404 |
 | GET | root `/search?label=` | yes | — | search-across | 200 | 400, 401 |
-| POST | flat container | yes | — | create; minted id in `Location` | 201 | 400, 401, 403, 409 |
+| POST | flat container | yes | — | create; minted id in `Location` | 201 / 202* | 400, 401, 403, 409 |
 | PUT | flat, new id | yes | **absent** | create at your chosen id | 201 / 202* | 400, 401, 403, 409, 412 |
 | PUT | flat, existing id | yes | **required** | replace (incl. moves/renames) | 200 | 400, 401, 403, 412 |
 | POST | hierarchical container | not needed | — | create a child of the container; plain IIIF response | 201 / 202* | 400, 401, 409 |
