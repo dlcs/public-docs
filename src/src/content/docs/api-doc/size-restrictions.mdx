@@ -29,9 +29,9 @@ When an image has no roles, `openFullMax` is ignored. Only `maxWidth` has any ef
 
 ### 1. No roles, maxWidth=0, openFullMax=0
 
-Anyone can request any region up to the platform-imposed limit (platform-configured, `5000px` by default). This includes upscaling.
+Anyone can request any region up to the platform-imposed limit (platform-configured, `5000px` by default). Whether this includes upscaling depends on the deployment — see [Upscaling](#upscaling).
 
-The platform `maxWidth` is added to the info.json automatically.
+The platform `maxWidth` is added to the info.json automatically (on a deployment that does not allow upscaling, only when it is smaller than the image's longest edge).
 
 Thumbnails are created according to the thumbnail policy, limited only by the image size itself (or the system limit if reached).
 
@@ -44,6 +44,26 @@ Thumbnails are created according to the thumbnail policy, up to the bounding squ
 ### 3. No roles, openFullMax != 0
 
 `openFullMax` is only meaningful when the image has roles. If the image has no roles, the value is ignored and the behaviour is identical to scenarios 1 or 2, depending on `maxWidth`. Setting this field when an image has no roles is not an error, as you may vary roles separately.
+
+## Upscaling
+
+`maxWidth` is a limit, not an offer: it does not by itself entitle a client to an image larger than the source. Whether the platform will produce an image larger than the requested region is decided per deployment by a platform setting, which is on by default.
+
+The `max` size is never upscaled, in either version of the IIIF Image API. `/full/max/` returns the image at its own size, or confined to `maxWidth` if the image is larger.
+
+| Request | Upscaling allowed (default) | Upscaling not allowed |
+|:---|:---|:---|
+| `max` (v2 and v3) | region at its own size, confined to `maxWidth` | same |
+| v3 size prefixed with `^`, larger than the region | served, up to `maxWidth` | `400` |
+| v3 `^max` | region scaled up to `maxWidth` | `400` if `maxWidth` permits more than the region; otherwise the region confined to `maxWidth` |
+| v3 size larger than the region without `^` | `400` | `400` |
+| v2 explicit size larger than the region (`w,` `,h` `w,h` `!w,h` `pct:n`) | served, up to `maxWidth` | served at the region's own size, keeping the requested aspect ratio |
+| `sizeUpscaling` in a v3 info.json `extraFeatures` | listed | not listed |
+| `maxWidth` in info.json | always | only when smaller than the image's longest edge |
+
+Because `max` is compared with [openFullMax](../asset#openfullmax) at the image's own size, an anonymous `/full/max/` request for an image with roles is served without an auth check when the image itself fits within `openFullMax`.
+
+This setting affects only images served by the `iiif-img` delivery channel. A `^` size in a [thumbnail policy](../delivery-channels) still produces an upscaled thumbnail.
 
 ## Has roles
 

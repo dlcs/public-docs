@@ -82,6 +82,7 @@ Every asset in the platform is also a resource in the IIIF-CS API. In the follow
     }
   ],  
  
+  "manifest": "https://dlcs.example/iiif-manifest/99/5/b2921371x_0001.jp2",
   "manifests": [],
 
   "roles": [],
@@ -163,19 +164,19 @@ If the supplied `mediaType` is an image (as in this case), the asset will be pro
 
 For AV mediaTypes, the platform returns an API asset resource immediately, before it has been processed - its [ingesting](../asset#ingesting) property will be `true`.
 
-As this asset was an image, and default delivery channels will create a IIIF Image API endpoint for an image, the returned asset has an `imageService` property:
+The returned asset has a `manifest` property:
 
 ```jsonc
 {
-    // ...   
-    "imageService": "https://dlcs.example/iiif-img/99/37/my-image.tiff",
+    // ...
+    "manifest": "https://dlcs.example/iiif-manifest/99/37/my-image.tiff",
     // ...
 }
 ```
 
-This is the public endpoint for deep zoom and arbitrary region requests. If you request it directly, you get the IIIF Image Information document (the info.json). You can open the service in a viewer like this:
+This is the [single-asset manifest](../single-asset-manifest): a IIIF Presentation Manifest presenting everything the platform provides for the asset — for an image, the IIIF Image API endpoint for deep zoom and arbitrary region requests, plus any thumbnails and [adjuncts](../adjuncts). You can open it in a viewer like this:
 
-https://theseusviewer.org/?iiif-content={imageService}
+https://theseusviewer.org/?iiif-content={manifest}
 
 
 ### POST a collection to a queue

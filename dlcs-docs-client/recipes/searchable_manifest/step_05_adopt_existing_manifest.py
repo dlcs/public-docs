@@ -11,12 +11,13 @@ IIIF document over two of the recipe's assets), then performs the adoption.
 import json
 import time
 import requests
+import settings
 from iiif_cs import (get_iiif_resource, put_iiif_resource, delete_iiif_resource,
                      get_cloud_services_resource)
 from recipes.searchable_manifest.recipe_settings import (
     customer, space, asset_id_prefix, presentation_host)
 
-public_host = presentation_host.replace("//presentation-api.", "//", 1)
+public_host = settings.IIIF_CS_API_HOST.replace("//api.", "//", 1)
 root = f"{presentation_host}/{customer}/collections/root"
 adopt_path = f"/{customer}/manifests/energy-index-adopted"
 

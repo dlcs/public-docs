@@ -95,3 +95,15 @@ Thumbnails are created up to `min(maxWidth, openMaxWidth)` = 512px.
 > Replaced sentence (original): "When an image has roles but `openFullMax` is not set, no
 > thumbnails are produced regardless of the thumbnail policy." → now states the
 > reader-visible behaviour (channel serves nothing; 404s) without the false storage claim.
+
+## Session 8 (2026-12-04): upscaling corrections (protagonist v1.15.2 #1358, v1.15.3 #1360)
+
+Original live text replaced in size-restrictions.mdx scenario 1: "Anyone can request any region up to the
+platform-imposed limit (platform-configured, `5000px` by default). This includes upscaling." and "The
+platform `maxWidth` is added to the info.json automatically." New `## Upscaling` section added, sourced
+from `ImageProxyPathHandler` (IsUpscalingAllowed, allowUpscaling clamp/400), `InfoJsonConstructorTemplate`
+(advertised maxWidth), `InfoJson3Constructor.SetSizeUpscaling`, `OrchestratorSettings.AllowUpscaling`
+(default true), ADR 0011 amendments 2026-11-23/24 - all at tag v1.15.3. delivery-channels.mdx iiif-img
+row originally read "...allowing arbitrary regions and sizes, upscaling, and multiple formats and
+qualities." Thumbnail-policy `^` sizes are Engine-side and unaffected (not re-verified this session).
+WIRE VERIFICATION PENDING (stage 503).

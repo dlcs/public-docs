@@ -39,7 +39,7 @@ Only do one ## markdown section at a time, always stop and wait for further inst
 | 2 | registering-assets.mdx | p02_registering/ | |
 | 3 | collections.mdx | (none needed) | |
 | 4 | entrypoint.mdx | p04_entrypoint/ | |
-| 5 | customer.mdx | p05_customer/ | |
+| 5 | customer.mdx | p05_customer/ | session 8: adjunctQueue, deleteImages (delete_images.py) |
 | 5.5 | portal-users.mdx | p05_customer/ (portal_users.py) | added hygiene session 1; feature deprecation noticed |
 | 6 | space.mdx | p06_space/ | |
 | 7 | asset.mdx | p07_asset/ | |
@@ -56,8 +56,8 @@ Only do one ## markdown section at a time, always stop and wait for further inst
 | 18 | single-asset-manifest.mdx | p17_single_asset_manifest/ | note: code dir is p17, not p18 |
 | 19 | size-restrictions.mdx | (none needed) | conceptual reference page (behaviour tables) |
 | 20 | storage.mdx | p18_storage/ | |
-| 21 | custom-headers.mdx | p19_custom_headers/ | |
-| 14 | iiif.mdx | p22_iiif/ | session 7 port: shared concepts, URL forms, Show-Extras, reserved slugs, write semantics, errors, @context, the single operations table |
+| 21 | custom-headers.mdx | p19_custom_headers/ | session 8: Download filenames section (download_filename.py) |
+| 14 | iiif.mdx | p22_iiif/ | session 7 port: shared concepts, URL forms, Show-Extras, reserved slugs, write semantics, errors, @context, the single operations table; session 8: revised for iiif-presentation 0.11/0.12 (hierarchical writes, agreement rule, hierarchical_writes.py) |
 | 14.1 | iiif-collections.mdx | p23_iiif_collections/ | session 7 port: storage vs IIIF collections, ordering/paging, CRUD + cascade, search |
 | 14.2 | iiif-manifests.mdx | p24_iiif_manifests/ | session 7 port: stored manifests, paintedResources/canvasPainting, creating from assets, update rules (#661 gotcha), reingest, pipelines pointer, manifests filter |
 | 25 | access-control.mdx | (none possible) | honest stub, hygiene session 6: auth config not manageable via API (protagonist #538) |
@@ -86,7 +86,7 @@ Use these from `@astrojs/starlight/components`:
 - Samples live in `dlcs-docs-client/p{N}_{page-name}/` numbered by sidebar order of the linked page.
 - Each sample imports from `iiif_cs.py` (the helper module in `dlcs-docs-client/`) and `settings.py`.
 - Key helpers: `get_cloud_services_resource(path)`, `post_resource(path, body)`, `put_resource(path, body)`, `patch_resource(path, body)`, `delete_resource(path)`, `pprint(obj)`, `wait_for_value(path, field, value, interval, retries)`, `BASIC_AUTH_HEADER`, `normalise_path(path)`.
-- IIIF Presentation API samples (Manifests/Collections, `p22_iiif*/`) use the parallel helpers that target `settings.IIIF_CS_PRESENTATION_HOST`: `get_iiif_resource(path, extras=True)` (adds `X-IIIF-CS-Show-Extras: All`; `extras=False` = anonymous public client, redirects not followed), `put_iiif_resource(path, body, etag=None)` (send the ETag only when updating), `post_iiif_resource(path, body)`, `delete_iiif_resource(path, etag)`, `PRESENTATION_HEADERS`. Samples read `r.headers["ETag"]` explicitly so the If-Match rule stays visible.
+- IIIF Presentation API samples (Manifests/Collections, `p22_iiif*/`) use the parallel helpers that target `settings.IIIF_CS_PRESENTATION_HOST`: `get_iiif_resource(path, extras=True)` (adds `X-IIIF-CS-Show-Extras: All`; `extras=False` = anonymous public client, redirects not followed), `put_iiif_resource(path, body, etag=None)` (send the ETag only when updating), `post_iiif_resource(path, body)` (both take `show_extras=False` to keep the credentials but omit the Show-Extras header, for writes to hierarchical URLs), `delete_iiif_resource(path, etag)`, `PRESENTATION_HEADERS`. Samples read `r.headers["ETag"]` explicitly so the If-Match rule stays visible.
 - `settings.docs_space_id` is the space used for documentation examples.
 - Public host (for IIIF-facing URLs, not the API) is derived as: `settings.IIIF_CS_API_HOST.replace("//api.", "//", 1)`.
 - Code is intentionally simple: no async, no error handling, no retries — clarity over robustness.
@@ -100,6 +100,7 @@ Recipes are end-to-end workflow walkthroughs (as opposed to the per-resource api
 - Code lives in `dlcs-docs-client/recipes/{recipe_name}/` (snake_case, a Python package): numbered step scripts run as modules from `dlcs-docs-client`, e.g. `python -m recipes.searchable_manifest.step_01_register_assets`; shared values in `recipe_settings.py`; the same `iiif_cs.py`/`settings.py` helpers and simplicity rules as the p{N} samples.
 - Recipe fixtures (images, ALTO, etc.) are committed under `src/public/doc_fixtures/recipes/{name}/` and fetched by the scripts from the **published site** (`https://dlcs.github.io/public-docs/doc_fixtures/...`), so recipes run without the reader staging anything. Before a recipe's branch is merged, override with the `RECIPE_FIXTURE_BASE` env var pointing at the branch's raw.githubusercontent.com URL.
 - Recipes state everything as verified wire behaviour, same as api-doc pages; known platform gaps get a removable caution `Aside` citing the tracking issue.
+- Exception: a **provisional** recipe (first: `ocr-for-existing-manifest`, 2026-12-04, code in `recipes/ocr_existing_manifest/`) is a design draft that may show proposed, not-yet-working API. It must carry a `Provisional` sidebar badge and a caution `Aside` at the top naming the tracking issues, and every step must say whether it *works today* or is *proposed*.
 
 ## Resource conventions
 

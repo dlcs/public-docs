@@ -261,11 +261,11 @@ A generated PDF can be purged through the (authenticated) platform API, deleting
 DELETE /customers/{customer}/resources/pdf/{named-query}?args={p1}/{p2}/.../{pn}
 ```
 
-This returns `200 OK` with a `{"success": true}` body. There is currently no equivalent purge for zip projections.
+This returns `204 No Content`. There is currently no equivalent purge for zip projections.
 
 ### raw-resource
 
-The `raw-resource` output type returns a plain JSON array of the identifiers of the assets the query selects — useful for checking what a named query matches without projecting it. Note that `assetOrder` does not apply to this output type; treat the array as unordered:
+The `raw-resource` output type returns a plain JSON array of the identifiers of the assets the query selects — useful for checking what a named query matches without projecting it. The array is returned in `assetOrder` order (the same ordering, modifiers and multi-field syntax as the other output types):
 
 ```json
 ["2/43/ae67899-0001", "2/43/ae67899-0002", "2/43/ae67899-0003"]

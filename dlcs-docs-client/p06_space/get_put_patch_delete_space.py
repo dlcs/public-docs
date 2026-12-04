@@ -39,7 +39,7 @@ def put_existing_space():
     print()
 
 
-# TODO: This should be a Bad Request? Instead it is accepted, 918273 is ignored.
+# A body id that conflicts with the request URL is a 400 Bad Request.
 def put_new_space_with_conflicting_id():
     path = f"/customers/{settings.IIIF_CS_CUSTOMER_ID}/spaces/{temp_space_id}"
     space = {

@@ -170,10 +170,6 @@ The response body is a plain JSON object, not a Hydra resource — a deliberate 
 
 ## Adjunct Batch
 
-<Aside type="caution">
-  These features are still under development.
-</Aside>
-
 <Aside type="tip">
 Adjunct batches mirror the functionality of asset batches.
 </Aside>
@@ -246,6 +242,15 @@ The number of adjuncts in the batch that have completed processing (whether or n
 | vocab:AdjunctBatch | xsd:integer | True | False |
 
 
+### errors
+
+The number of adjuncts in the batch that failed processing. Errored adjuncts still count towards [completed](#completed-1) — a batch whose `errors` is greater than zero can therefore finish with `completed` equal to `count`.
+
+| domain | range | readonly | writeonly |
+|:---|:---|:---|:---|
+| vocab:AdjunctBatch | xsd:integer | True | False |
+
+
 ### finished
 
 The date and time the batch was finished processing. This will be absent if the batch is waiting to be processed or is still being processed. A finished batch may contain errors.
@@ -266,7 +271,7 @@ A link to a Collection of all the adjuncts _currently_ in the batch, defined as 
 
 | Method | Label | Expects | Returns | Status |
 |:---|:---|:---|:---|:---|
-| GET | Retrieves all adjuncts for which this is the most recent batch | - | hydra:Collection | 200 OK |
+| GET | Retrieves all adjuncts for which this is the most recent batch | - | hydra:Collection | 200 OK, 404 Not Found |
 
 An adjunct can only be associated with one current batch. This means that if an adjunct is included in a subsequent batch, it will no longer be a member of _this_ batch's `currentAdjuncts`.
 
@@ -283,4 +288,4 @@ A link to a Collection of all the adjuncts in the batch at the point the batch w
 
 | Method | Label | Expects | Returns | Status |
 |:---|:---|:---|:---|:---|
-| GET | Retrieves all adjuncts specified by the batch at creation time | - | hydra:Collection | 200 OK |
+| GET | Retrieves all adjuncts specified by the batch at creation time | - | hydra:Collection | 200 OK, 404 Not Found |
