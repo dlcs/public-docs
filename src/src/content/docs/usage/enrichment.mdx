@@ -20,6 +20,6 @@ The list of adjuncts also appears in the Single Asset Manifest - this is a IIIF 
 
 ## Adjuncts providing text for search
 
-If an adjunct is in a text format understood by the platform, it can be used to generate IIIF Search services. Formats include plain text, METS-ALTO, hOCR and W3C TextualBody annotations.
+If an adjunct is in a text format understood by the platform, it can be used to generate IIIF Search services. The formats indexed today are METS-ALTO and hOCR; a plain-text adjunct is served but not indexed.
 
-Currently these services would sit outside the platform, but in a future version, the platform will generate search services from text-bearing adjuncts.
+The platform generates these services itself: a stored IIIF Manifest can request the [text pipeline](../../api-doc/pipelines), which indexes the text adjuncts of the Manifest's assets and adds a search service to the Manifest.

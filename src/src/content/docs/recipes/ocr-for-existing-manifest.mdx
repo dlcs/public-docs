@@ -130,7 +130,7 @@ At the end of this step the process holds, for each page, a Canvas `id`, an asse
 ```
 
 <Aside type="note">
-Only **ALTO** adjuncts feed the search index today. hOCR can be attached as an adjunct in the same way, and will be linked from the Canvas, but the text pipeline does not index it.
+The text pipeline indexes both **ALTO** and **hOCR**, and search hits are highlighted on the page for either. This recipe's samples use ALTO. The pipeline recognises hOCR from the adjunct's metadata: give it a `mediaType` that contains `hocr` (for example `text/vnd.hocr+html`), or a `label` that includes the word "hOCR". A plain-text adjunct is linked from the Canvas but is not indexed.
 </Aside>
 
 <LinkCard

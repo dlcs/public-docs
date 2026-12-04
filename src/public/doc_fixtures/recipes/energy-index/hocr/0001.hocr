@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <title></title>
+  <meta http-equiv="Content-Type" content="text/html;charset=utf-8"/>
+  <meta name='ocr-system' content='tesseract v5.4.0.20240606' />
+  <meta name='ocr-capabilities' content='ocr_page ocr_carea ocr_par ocr_line ocrx_word ocrp_wconf'/>
+ </head>
+ <body>
+  <div class='ocr_page' id='page_1' title='image "0001.jpg"; bbox 0 0 2468 4131; ppageno 0; scan_res 70 70'>
+   <div class='ocr_carea' id='block_1_1' title="bbox 1330 64 2387 252">
+    <p class='ocr_par' id='par_1_1' lang='eng' title="bbox 1330 64 2387 252">
+     <span class='ocr_line' id='line_1_1' title="bbox 1330 64 2387 252; baseline 0.015 -19; x_size 345; x_descenders 78; x_ascenders 89">
+      <span class='ocrx_word' id='word_1_1' title='bbox 1330 64 1826 234; x_wconf 22'>Adie</span>
+      <span class='ocrx_word' id='word_1_2' title='bbox 1785 0 1812 324; x_wconf 29'>9</span>
+      <span class='ocrx_word' id='word_1_3' title='bbox 1907 72 2387 252; x_wconf 41'>Copel</span>
+     </span>
+    </p>
+   </div>
+   <div class='ocr_carea' id='block_1_2' title="bbox 513 600 1813 689">
+    <p class='ocr_par' id='par_1_2' lang='eng' title="bbox 513 600 1813 689">
+     <span class='ocr_line' id='line_1_2' title="bbox 513 600 1813 689; baseline -0.001 -2; x_size 115.66666; x_descenders 28.916666; x_ascenders 28.916666">
+      <span class='ocrx_word' id='word_1_4' title='bbox 513 600 763 688; x_wconf 96'>THE</span>
+      <span class='ocrx_word' id='word_1_5' title='bbox 839 600 1350 689; x_wconf 96'>ENERGY</span>
+      <span class='ocrx_word' id='word_1_6' title='bbox 1425 600 1813 687; x_wconf 96'>INDEX</span>
+     </span>
+    </p>
+   </div>
+   <div class='ocr_carea' id='block_1_3' title="bbox 334 800 1988 955">
+    <p class='ocr_par' id='par_1_3' lang='eng' title="bbox 334 800 1988 955">
+     <span class='ocr_line' id='line_1_3' title="bbox 334 800 1988 870; baseline -0.001 -11; x_size 68; x_descenders 12; x_ascenders 18">
+      <span class='ocrx_word' id='word_1_7' title='bbox 334 800 880 859; x_wconf 91'>Cardio-Vascular</span>
+      <span class='ocrx_word' id='word_1_8' title='bbox 921 803 1156 870; x_wconf 96'>Energy</span>
+      <span class='ocrx_word' id='word_1_9' title='bbox 1191 819 1251 858; x_wconf 96'>as</span>
+      <span class='ocrx_word' id='word_1_10' title='bbox 1294 802 1592 858; x_wconf 95'>Indicated</span>
+      <span class='ocrx_word' id='word_1_11' title='bbox 1634 803 1710 869; x_wconf 96'>by</span>
+      <span class='ocrx_word' id='word_1_12' title='bbox 1741 803 1836 858; x_wconf 93'>the</span>
+      <span class='ocrx_word' id='word_1_13' title='bbox 1878 801 1988 857; x_wconf 92'>Ar-</span>
+     </span>
+     <span class='ocr_line' id='line_1_4' title="bbox 709 887 1610 955; baseline 0.001 -13; x_size 68; x_descenders 12; x_ascenders 17">
+      <span class='ocrx_word' id='word_1_14' title='bbox 709 889 870 944; x_wconf 96'>terial</span>
+      <span class='ocrx_word' id='word_1_15' title='bbox 913 888 1200 944; x_wconf 96'>Pressure</span>
+      <span class='ocrx_word' id='word_1_16' title='bbox 1240 905 1346 955; x_wconf 96'>per</span>
+      <span class='ocrx_word' id='word_1_17' title='bbox 1384 887 1610 943; x_wconf 96'>Minute</span>
+     </span>
+    </p>
+   </div>
+   <div class='ocr_carea' id='block_1_4' title="bbox 542 1622 1777 1821">
+    <p class='ocr_par' id='par_1_4' lang='eng' title="bbox 542 1622 1777 1821">
+     <span class='ocr_line' id='line_1_5' title="bbox 542 1622 1777 1770; baseline 0 -46; x_size 63.25; x_descenders 11.5; x_ascenders 17.25">
+      <span class='ocrx_word' id='word_1_18' title='bbox 542 1674 562 1724; x_wconf 69'>|</span>
+      <span class='ocrx_word' id='word_1_19' title='bbox 586 1667 622 1739; x_wconf 24'>oA</span>
+      <span class='ocrx_word' id='word_1_20' title='bbox 652 1673 700 1724; x_wconf 27'>os</span>
+      <span class='ocrx_word' id='word_1_21' title='bbox 712 1667 730 1739; x_wconf 7'>a</span>
+      <span class='ocrx_word' id='word_1_22' title='bbox 760 1667 796 1739; x_wconf 13'>OM</span>
+      <span class='ocrx_word' id='word_1_23' title='bbox 820 1667 868 1739; x_wconf 13'>eae</span>
+      <span class='ocrx_word' id='word_1_24' title='bbox 886 1674 891 1722; x_wconf 17'>2</span>
+      <span class='ocrx_word' id='word_1_25' title='bbox 916 1667 988 1739; x_wconf 28'>ie</span>
+      <span class='ocrx_word' id='word_1_26' title='bbox 1131 1622 1557 1770; x_wconf 70'>BARACH,</span>
+      <span class='ocrx_word' id='word_1_27' title='bbox 1633 1674 1777 1724; x_wconf 94'>M.D.</span>
+     </span>
+     <span class='ocr_line' id='line_1_6' title="bbox 914 1774 1411 1821; baseline 0.006 -13; x_size 63.25; x_descenders 11.5; x_ascenders 17.25">
+      <span class='ocrx_word' id='word_1_28' title='bbox 914 1774 1288 1821; x_wconf 95'>PITTSBURGH,</span>
+      <span class='ocrx_word' id='word_1_29' title='bbox 1325 1774 1411 1811; x_wconf 95'>PA.</span>
+     </span>
+    </p>
+   </div>
+   <div class='ocr_carea' id='block_1_5' title="bbox 322 2552 2009 2652">
+    <p class='ocr_par' id='par_1_5' lang='eng' title="bbox 322 2552 2009 2652">
+     <span class='ocr_line' id='line_1_7' title="bbox 322 2552 2009 2595; baseline -0.001 -7; x_size 43; x_descenders 9; x_ascenders 9">
+      <span class='ocrx_word' id='word_1_30' title='bbox 322 2552 557 2594; x_wconf 95'>Reprinted</span>
+      <span class='ocrx_word' id='word_1_31' title='bbox 591 2553 701 2595; x_wconf 96'>from</span>
+      <span class='ocrx_word' id='word_1_32' title='bbox 738 2552 824 2587; x_wconf 96'>The</span>
+      <span class='ocrx_word' id='word_1_33' title='bbox 858 2553 1041 2587; x_wconf 95'>Journal</span>
+      <span class='ocrx_word' id='word_1_34' title='bbox 1075 2552 1120 2594; x_wconf 95'>of</span>
+      <span class='ocrx_word' id='word_1_35' title='bbox 1154 2552 1227 2587; x_wconf 95'>the</span>
+      <span class='ocrx_word' id='word_1_36' title='bbox 1256 2552 1484 2586; x_wconf 0'>American</span>
+      <span class='ocrx_word' id='word_1_37' title='bbox 1519 2552 1702 2587; x_wconf 95'>Medical</span>
+      <span class='ocrx_word' id='word_1_38' title='bbox 1734 2552 2009 2586; x_wconf 95'>Association</span>
+     </span>
+     <span class='ocr_line' id='line_1_8' title="bbox 624 2611 1697 2652; baseline 0.001 -8; x_size 39; x_descenders 7; x_ascenders 8">
+      <span class='ocrx_word' id='word_1_39' title='bbox 624 2612 721 2645; x_wconf 31'>Web.</span>
+      <span class='ocrx_word' id='word_1_40' title='bbox 757 2613 975 2652; x_wconf 12'>Leto,</span>
+      <span class='ocrx_word' id='word_1_41' title='bbox 1005 2611 1093 2645; x_wconf 46'>VOl.</span>
+      <span class='ocrx_word' id='word_1_42' title='bbox 1126 2612 1262 2650; x_wconf 0'>Leckls</span>
+      <span class='ocrx_word' id='word_1_43' title='bbox 1291 2619 1358 2650; x_wconf 3'>pps</span>
+      <span class='ocrx_word' id='word_1_44' title='bbox 1393 2614 1470 2645; x_wconf 29'>625</span>
+      <span class='ocrx_word' id='word_1_45' title='bbox 1505 2611 1590 2643; x_wconf 29'>Gnd.</span>
+      <span class='ocrx_word' id='word_1_46' title='bbox 1621 2614 1697 2645; x_wconf 76'>526</span>
+     </span>
+    </p>
+   </div>
+   <div class='ocr_carea' id='block_1_6' title="bbox 415 3343 1918 3553">
+    <p class='ocr_par' id='par_1_6' lang='eng' title="bbox 415 3343 1918 3553">
+     <span class='ocr_line' id='line_1_9' title="bbox 961 3343 1509 3391; baseline -0.002 -13; x_size 50; x_descenders 15; x_ascenders 10">
+      <span class='ocrx_word' id='word_1_47' title='bbox 961 3343 1236 3384; x_wconf 95'>COPYRIGHT,</span>
+      <span class='ocrx_word' id='word_1_48' title='bbox 1266 3343 1373 3377; x_wconf 96'>1914</span>
+     </span>
+     <span class='ocr_line' id='line_1_10' title="bbox 752 3393 1573 3437; baseline 0 0; x_size 50.9907; x_descenders 7.9907012; x_ascenders 16">
+      <span class='ocrx_word' id='word_1_49' title='bbox 752 3403 993 3437; x_wconf 95'>AMERICAN</span>
+      <span class='ocrx_word' id='word_1_50' title='bbox 1021 3393 1233 3436; x_wconf 84'>‘MEDICAL</span>
+      <span class='ocrx_word' id='word_1_51' title='bbox 1266 3404 1573 3437; x_wconf 96'>ASSOCIATION</span>
+     </span>
+     <span class='ocr_line' id='line_1_11' title="bbox 415 3459 1918 3494; baseline -0.001 0; x_size 40.398796; x_descenders 7.3987975; x_ascenders 8">
+      <span class='ocrx_word' id='word_1_52' title='bbox 415 3461 523 3494; x_wconf 84'>FivE</span>
+      <span class='ocrx_word' id='word_1_53' title='bbox 559 3461 777 3494; x_wconf 95'>HUNDRED</span>
+      <span class='ocrx_word' id='word_1_54' title='bbox 813 3467 900 3493; x_wconf 96'>AND</span>
+      <span class='ocrx_word' id='word_1_55' title='bbox 936 3460 1244 3494; x_wconf 92'>THIRTY-FIVE</span>
+      <span class='ocrx_word' id='word_1_56' title='bbox 1282 3461 1438 3494; x_wconf 54'>NorTH</span>
+      <span class='ocrx_word' id='word_1_57' title='bbox 1477 3460 1715 3493; x_wconf 93'>DEARBORN</span>
+      <span class='ocrx_word' id='word_1_58' title='bbox 1751 3459 1918 3493; x_wconf 30'>STRDET</span>
+     </span>
+     <span class='ocr_line' id='line_1_12' title="bbox 997 3516 1285 3553; baseline 0.007 -2; x_size 42.299091; x_descenders 7.6111112; x_ascenders 8.9705887">
+      <span class='ocrx_word' id='word_1_59' title='bbox 997 3548 1000 3551; x_wconf 79'>.</span>
+      <span class='ocrx_word' id='word_1_60' title='bbox 1037 3516 1285 3553; x_wconf 94'>CHICAGO</span>
+     </span>
+    </p>
+   </div>
+  </div>
+ </body>
+</html>

@@ -29,7 +29,7 @@ Four platform features combine. There are **two API calls** that are significant
 The text itself is produced by *you*, outside the platform — that's the pluggable middle of this recipe. Any process that emits **ALTO XML** works: Tesseract (used here), a commercial OCR service, an HTR model, or a digitisation vendor's existing METS-ALTO.
 
 <Aside type="note">
-Only **ALTO** adjuncts feed the search index. A plain-text adjunct is stored and served like any other adjunct, but is not indexed — ALTO is what carries the word coordinates that make hit highlighting possible.
+Only **ALTO** and **hOCR** adjuncts feed the search index. A plain-text adjunct is stored and served like any other adjunct, but is not indexed — ALTO and hOCR carry the word coordinates that make hit highlighting possible. This recipe uses ALTO.
 </Aside>
 
 ## Step 1: register the images
@@ -202,11 +202,26 @@ with accompanying `contextualizing` annotations giving each hit's surrounding te
 
 ## The searchable PDF
 
-Indexing is not the only thing the text pipeline does with your ALTO: it also builds a **PDF of the whole Manifest with an embedded text layer** — the page images with your OCR behind them, so the PDF itself is selectable and searchable. It is intended to be linked from the public Manifest as a `rendering`, ready for a "Download PDF" button in your viewer or site.
+Indexing is not the only thing the text pipeline does with your ALTO: it also builds a **PDF of the whole Manifest with an embedded text layer** — the page images with your OCR behind them, so the PDF itself is selectable and searchable. It is linked from the public Manifest as a `rendering`, ready for a "Download PDF" button in your viewer or site:
 
-<Aside type="caution">
-The PDF (and the raw extracted text, and word/line-level annotation pages) is **generated but may not yet be linked from the public Manifest**. Linking was added under [iiif-presentation #678](https://github.com/dlcs/iiif-presentation/issues/678), but the links were not present on Manifests we tested in December 2026.
-</Aside>
+```json
+"rendering": [
+    {
+        "id": "https://dlcs.example/rendering/pdf/v1/99/iiif/energy-index",
+        "type": "Text",
+        "label": { "en": ["Download as PDF"] },
+        "format": "application/pdf"
+    },
+    {
+        "id": "https://dlcs.example/text/v1/99/iiif/energy-index",
+        "type": "Text",
+        "label": { "en": ["View as plain text"] },
+        "format": "text/plain"
+    }
+]
+```
+
+The second entry is the plain text of the whole work. Each Canvas that has text also gains line-level and word-level transcription `annotations`; see [Pipelines](../../api-doc/pipelines#text-pdf-and-transcription-links).
 
 ## Starting from an existing manifest
 

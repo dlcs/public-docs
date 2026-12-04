@@ -15,6 +15,9 @@ print()
 print("Manifest-level service (IIIF Content Search 2, with autocomplete):")
 pprint(public.get("service"))
 print()
+print("Manifest-level rendering (the searchable PDF, and the plain text):")
+pprint(public.get("rendering"))
+print()
 
 # Use the search service like a viewer would
 search_id = public["service"][0]["id"]

@@ -1,0 +1,580 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <title></title>
+  <meta http-equiv="Content-Type" content="text/html;charset=utf-8"/>
+  <meta name='ocr-system' content='tesseract v5.4.0.20240606' />
+  <meta name='ocr-capabilities' content='ocr_page ocr_carea ocr_par ocr_line ocrx_word ocrp_wconf'/>
+ </head>
+ <body>
+  <div class='ocr_page' id='page_1' title='image "0006.jpg"; bbox 0 0 2424 4100; ppageno 0; scan_res 70 70'>
+   <div class='ocr_carea' id='block_1_1' title="bbox 1315 307 1348 352">
+    <p class='ocr_par' id='par_1_1' lang='eng' title="bbox 1315 307 1348 352">
+     <span class='ocr_line' id='line_1_1' title="bbox 1315 307 1348 352; baseline 0 0; x_size 61.333332; x_descenders 15.333333; x_ascenders 15.333333">
+      <span class='ocrx_word' id='word_1_1' title='bbox 1315 307 1348 352; x_wconf 41'>a</span>
+     </span>
+    </p>
+   </div>
+   <div class='ocr_carea' id='block_1_2' title="bbox 486 447 2187 1977">
+    <p class='ocr_par' id='par_1_2' lang='eng' title="bbox 486 447 2185 1099">
+     <span class='ocr_line' id='line_1_2' title="bbox 561 447 2184 515; baseline -0.004 -13; x_size 66; x_descenders 17; x_ascenders 17">
+      <span class='ocrx_word' id='word_1_2' title='bbox 561 453 663 502; x_wconf 71'>For</span>
+      <span class='ocrx_word' id='word_1_3' title='bbox 696 452 785 501; x_wconf 96'>the</span>
+      <span class='ocrx_word' id='word_1_4' title='bbox 822 451 942 501; x_wconf 96'>sake</span>
+      <span class='ocrx_word' id='word_1_5' title='bbox 977 450 1033 499; x_wconf 96'>of</span>
+      <span class='ocrx_word' id='word_1_6' title='bbox 1064 449 1374 515; x_wconf 96'>simplicity,</span>
+      <span class='ocrx_word' id='word_1_7' title='bbox 1410 448 1436 497; x_wconf 94'>I</span>
+      <span class='ocrx_word' id='word_1_8' title='bbox 1471 448 1667 498; x_wconf 96'>believe</span>
+      <span class='ocrx_word' id='word_1_9' title='bbox 1702 448 1823 498; x_wconf 95'>that</span>
+      <span class='ocrx_word' id='word_1_10' title='bbox 1856 448 1900 497; x_wconf 95'>it</span>
+      <span class='ocrx_word' id='word_1_11' title='bbox 1937 447 2057 496; x_wconf 96'>does</span>
+      <span class='ocrx_word' id='word_1_12' title='bbox 2091 449 2184 496; x_wconf 96'>not</span>
+     </span>
+     <span class='ocr_line' id='line_1_3' title="bbox 489 520 2184 588; baseline -0.003 -14; x_size 66; x_descenders 16; x_ascenders 18">
+      <span class='ocrx_word' id='word_1_13' title='bbox 489 525 695 575; x_wconf 96'>involve</span>
+      <span class='ocrx_word' id='word_1_14' title='bbox 742 526 828 574; x_wconf 96'>too</span>
+      <span class='ocrx_word' id='word_1_15' title='bbox 874 526 1024 588; x_wconf 96'>great</span>
+      <span class='ocrx_word' id='word_1_16' title='bbox 1071 539 1137 572; x_wconf 95'>an</span>
+      <span class='ocrx_word' id='word_1_17' title='bbox 1183 539 1328 572; x_wconf 95'>error</span>
+      <span class='ocrx_word' id='word_1_18' title='bbox 1371 524 1425 571; x_wconf 96'>to</span>
+      <span class='ocrx_word' id='word_1_19' title='bbox 1472 521 1635 571; x_wconf 96'>strike</span>
+      <span class='ocrx_word' id='word_1_20' title='bbox 1682 520 1756 570; x_wconf 94'>off</span>
+      <span class='ocrx_word' id='word_1_21' title='bbox 1799 521 1889 571; x_wconf 96'>the</span>
+      <span class='ocrx_word' id='word_1_22' title='bbox 1933 520 2036 570; x_wconf 96'>last</span>
+      <span class='ocrx_word' id='word_1_23' title='bbox 2082 522 2184 569; x_wconf 96'>two</span>
+     </span>
+     <span class='ocr_line' id='line_1_4' title="bbox 488 593 2184 663; baseline -0.002 -16; x_size 66; x_descenders 17; x_ascenders 17">
+      <span class='ocrx_word' id='word_1_24' title='bbox 488 598 683 663; x_wconf 96'>figures</span>
+      <span class='ocrx_word' id='word_1_25' title='bbox 716 597 772 646; x_wconf 96'>of</span>
+      <span class='ocrx_word' id='word_1_26' title='bbox 803 614 899 646; x_wconf 96'>our</span>
+      <span class='ocrx_word' id='word_1_27' title='bbox 926 595 1086 646; x_wconf 95'>totals</span>
+      <span class='ocrx_word' id='word_1_28' title='bbox 1118 595 1223 645; x_wconf 96'>and</span>
+      <span class='ocrx_word' id='word_1_29' title='bbox 1255 597 1309 645; x_wconf 96'>to</span>
+      <span class='ocrx_word' id='word_1_30' title='bbox 1341 612 1430 661; x_wconf 96'>say</span>
+      <span class='ocrx_word' id='word_1_31' title='bbox 1460 595 1581 644; x_wconf 96'>that</span>
+      <span class='ocrx_word' id='word_1_32' title='bbox 1611 594 1668 643; x_wconf 95'>in</span>
+      <span class='ocrx_word' id='word_1_33' title='bbox 1701 611 1729 644; x_wconf 96'>a</span>
+      <span class='ocrx_word' id='word_1_34' title='bbox 1761 594 1917 659; x_wconf 96'>given</span>
+      <span class='ocrx_word' id='word_1_35' title='bbox 1949 610 2062 643; x_wconf 96'>case</span>
+      <span class='ocrx_word' id='word_1_36' title='bbox 2095 593 2184 643; x_wconf 96'>the</span>
+     </span>
+     <span class='ocr_line' id='line_1_5' title="bbox 488 667 2185 735; baseline -0.004 -14; x_size 65; x_descenders 16; x_ascenders 17">
+      <span class='ocrx_word' id='word_1_37' title='bbox 488 687 681 735; x_wconf 96'>energy</span>
+      <span class='ocrx_word' id='word_1_38' title='bbox 713 669 871 719; x_wconf 96'>index</span>
+      <span class='ocrx_word' id='word_1_39' title='bbox 901 670 946 719; x_wconf 96'>is</span>
+      <span class='ocrx_word' id='word_1_40' title='bbox 978 671 1075 718; x_wconf 96'>151</span>
+      <span class='ocrx_word' id='word_1_41' title='bbox 1107 685 1165 718; x_wconf 96'>or</span>
+      <span class='ocrx_word' id='word_1_42' title='bbox 1194 671 1311 730; x_wconf 96'>170,</span>
+      <span class='ocrx_word' id='word_1_43' title='bbox 1343 684 1397 718; x_wconf 95'>as</span>
+      <span class='ocrx_word' id='word_1_44' title='bbox 1427 668 1517 718; x_wconf 95'>the</span>
+      <span class='ocrx_word' id='word_1_45' title='bbox 1547 667 1664 717; x_wconf 96'>first</span>
+      <span class='ocrx_word' id='word_1_46' title='bbox 1694 669 1796 717; x_wconf 95'>two</span>
+      <span class='ocrx_word' id='word_1_47' title='bbox 1827 667 1960 716; x_wconf 95'>total</span>
+      <span class='ocrx_word' id='word_1_48' title='bbox 1993 682 2185 731; x_wconf 96'>energy</span>
+     </span>
+     <span class='ocr_line' id='line_1_6' title="bbox 488 707 2184 804; baseline -0.001 -12; x_size 60; x_descenders 11; x_ascenders 17">
+      <span class='ocrx_word' id='word_1_49' title='bbox 488 744 703 793; x_wconf 96'>indexes</span>
+      <span class='ocrx_word' id='word_1_50' title='bbox 733 744 790 792; x_wconf 96'>in</span>
+      <span class='ocrx_word' id='word_1_51' title='bbox 820 743 909 793; x_wconf 96'>the</span>
+      <span class='ocrx_word' id='word_1_52' title='bbox 939 743 1142 792; x_wconf 96'>series</span>
+      <span class='ocrx_word' id='word_1_53' title='bbox 1141 741 1300 791; x_wconf 96'>would</span>
+      <span class='ocrx_word' id='word_1_54' title='bbox 1331 731 1487 790; x_wconf 94'>show.</span>
+      <span class='ocrx_word' id='word_1_55' title='bbox 1557 741 1628 791; x_wconf 94'>Or</span>
+      <span class='ocrx_word' id='word_1_56' title='bbox 1657 757 1731 790; x_wconf 95'>we</span>
+      <span class='ocrx_word' id='word_1_57' title='bbox 1759 757 1881 804; x_wconf 96'>may</span>
+      <span class='ocrx_word' id='word_1_58' title='bbox 1913 707 2184 804; x_wconf 76'>desionate</span>
+     </span>
+     <span class='ocr_line' id='line_1_7' title="bbox 486 812 2183 881; baseline -0.003 -15; x_size 66; x_descenders 16; x_ascenders 18">
+      <span class='ocrx_word' id='word_1_59' title='bbox 486 817 575 867; x_wconf 95'>the</span>
+      <span class='ocrx_word' id='word_1_60' title='bbox 611 816 797 897; x_wconf 96'>degree</span>
+      <span class='ocrx_word' id='word_1_61' title='bbox 831 815 887 865; x_wconf 93'>of</span>
+      <span class='ocrx_word' id='word_1_62' title='bbox 920 815 1012 881; x_wconf 72'>hyy</span>
+      <span class='ocrx_word' id='word_1_63' title='bbox 1007 814 1298 865; x_wconf 90'>pernormal</span>
+      <span class='ocrx_word' id='word_1_64' title='bbox 1335 812 1683 878; x_wconf 95'>expenditure</span>
+      <span class='ocrx_word' id='word_1_65' title='bbox 1720 813 1786 879; x_wconf 96'>by</span>
+      <span class='ocrx_word' id='word_1_66' title='bbox 1820 814 1908 863; x_wconf 93'>the</span>
+      <span class='ocrx_word' id='word_1_67' title='bbox 1947 815 2183 877; x_wconf 92'>percent-</span>
+     </span>
+     <span class='ocr_line' id='line_1_8' title="bbox 489 886 2184 955; baseline -0.004 -15; x_size 65; x_descenders 16; x_ascenders 16">
+      <span class='ocrx_word' id='word_1_68' title='bbox 489 907 582 955; x_wconf 96'>age</span>
+      <span class='ocrx_word' id='word_1_69' title='bbox 618 889 674 939; x_wconf 95'>of</span>
+      <span class='ocrx_word' id='word_1_70' title='bbox 711 890 944 939; x_wconf 96'>increase</span>
+      <span class='ocrx_word' id='word_1_71' title='bbox 981 905 1102 938; x_wconf 96'>over</span>
+      <span class='ocrx_word' id='word_1_72' title='bbox 1136 890 1342 950; x_wconf 95'>20,000.</span>
+      <span class='ocrx_word' id='word_1_73' title='bbox 1418 887 1566 936; x_wconf 83'>‘Thus</span>
+      <span class='ocrx_word' id='word_1_74' title='bbox 1603 904 1631 936; x_wconf 95'>a</span>
+      <span class='ocrx_word' id='word_1_75' title='bbox 1669 903 1782 936; x_wconf 95'>case</span>
+      <span class='ocrx_word' id='word_1_76' title='bbox 1818 886 1948 936; x_wconf 95'>with</span>
+      <span class='ocrx_word' id='word_1_77' title='bbox 1973 882 2000 959; x_wconf 96'>a</span>
+      <span class='ocrx_word' id='word_1_78' title='bbox 2052 886 2184 936; x_wconf 96'>total</span>
+     </span>
+     <span class='ocr_line' id='line_1_9' title="bbox 488 959 2184 1027; baseline -0.003 -14; x_size 66; x_descenders 16; x_ascenders 18">
+      <span class='ocrx_word' id='word_1_79' title='bbox 488 979 681 1027; x_wconf 96'>energy</span>
+      <span class='ocrx_word' id='word_1_80' title='bbox 712 961 872 1012; x_wconf 96'>index</span>
+      <span class='ocrx_word' id='word_1_81' title='bbox 902 962 957 1010; x_wconf 96'>of</span>
+      <span class='ocrx_word' id='word_1_82' title='bbox 990 963 1178 1023; x_wconf 96'>30,000</span>
+      <span class='ocrx_word' id='word_1_83' title='bbox 1211 977 1334 1025; x_wconf 96'>may</span>
+      <span class='ocrx_word' id='word_1_84' title='bbox 1364 960 1424 1011; x_wconf 96'>be</span>
+      <span class='ocrx_word' id='word_1_85' title='bbox 1456 959 1768 1024; x_wconf 95'>designated</span>
+      <span class='ocrx_word' id='word_1_86' title='bbox 1800 976 1854 1009; x_wconf 95'>as</span>
+      <span class='ocrx_word' id='word_1_87' title='bbox 1888 959 2124 1024; x_wconf 95'>showing</span>
+      <span class='ocrx_word' id='word_1_88' title='bbox 2158 976 2184 1008; x_wconf 96'>a</span>
+     </span>
+     <span class='ocr_line' id='line_1_10' title="bbox 491 1033 1490 1099; baseline -0.004 -14; x_size 64; x_descenders 14; x_ascenders 18">
+      <span class='ocrx_word' id='word_1_89' title='bbox 491 1039 553 1085; x_wconf 95'>50</span>
+      <span class='ocrx_word' id='word_1_90' title='bbox 589 1052 682 1099; x_wconf 96'>per</span>
+      <span class='ocrx_word' id='word_1_91' title='bbox 715 1037 850 1084; x_wconf 96'>cent.</span>
+      <span class='ocrx_word' id='word_1_92' title='bbox 888 1035 1139 1096; x_wconf 94'>increase,</span>
+      <span class='ocrx_word' id='word_1_93' title='bbox 1176 1033 1281 1084; x_wconf 96'>and</span>
+      <span class='ocrx_word' id='word_1_94' title='bbox 1319 1050 1372 1083; x_wconf 96'>so</span>
+      <span class='ocrx_word' id='word_1_95' title='bbox 1408 1050 1490 1082; x_wconf 96'>on.</span>
+     </span>
+    </p>
+
+    <p class='ocr_par' id='par_1_3' lang='eng' title="bbox 487 1105 2187 1977">
+     <span class='ocr_line' id='line_1_11' title="bbox 561 1105 2183 1172; baseline -0.002 -15; x_size 66; x_descenders 17; x_ascenders 17">
+      <span class='ocrx_word' id='word_1_96' title='bbox 561 1108 587 1157; x_wconf 95'>I</span>
+      <span class='ocrx_word' id='word_1_97' title='bbox 620 1109 750 1158; x_wconf 96'>have</span>
+      <span class='ocrx_word' id='word_1_98' title='bbox 784 1107 973 1172; x_wconf 96'>picked</span>
+      <span class='ocrx_word' id='word_1_99' title='bbox 1007 1110 1099 1156; x_wconf 96'>out</span>
+      <span class='ocrx_word' id='word_1_100' title='bbox 1132 1107 1188 1156; x_wconf 96'>of</span>
+      <span class='ocrx_word' id='word_1_101' title='bbox 1219 1124 1309 1172; x_wconf 96'>my</span>
+      <span class='ocrx_word' id='word_1_102' title='bbox 1340 1106 1550 1156; x_wconf 96'>records</span>
+      <span class='ocrx_word' id='word_1_103' title='bbox 1583 1105 1638 1155; x_wconf 96'>of</span>
+      <span class='ocrx_word' id='word_1_104' title='bbox 1667 1106 1756 1156; x_wconf 96'>the</span>
+      <span class='ocrx_word' id='word_1_105' title='bbox 1788 1107 1908 1170; x_wconf 95'>past</span>
+      <span class='ocrx_word' id='word_1_106' title='bbox 1931 1122 2063 1170; x_wconf 96'>year</span>
+      <span class='ocrx_word' id='word_1_107' title='bbox 2095 1108 2183 1155; x_wconf 96'>ten</span>
+     </span>
+     <span class='ocr_line' id='line_1_12' title="bbox 488 1178 2183 1231; baseline -0.002 0; x_size 65.227005; x_descenders 16.227001; x_ascenders 17">
+      <span class='ocrx_word' id='word_1_108' title='bbox 488 1199 627 1231; x_wconf 96'>cases</span>
+      <span class='ocrx_word' id='word_1_109' title='bbox 659 1180 713 1231; x_wconf 96'>of</span>
+      <span class='ocrx_word' id='word_1_110' title='bbox 745 1180 1015 1231; x_wconf 96'>advanced</span>
+      <span class='ocrx_word' id='word_1_111' title='bbox 1044 1179 1467 1230; x_wconf 95'>cardiovascular</span>
+      <span class='ocrx_word' id='word_1_112' title='bbox 1496 1179 1601 1228; x_wconf 95'>and</span>
+      <span class='ocrx_word' id='word_1_113' title='bbox 1632 1179 1779 1229; x_wconf 96'>renal</span>
+      <span class='ocrx_word' id='word_1_114' title='bbox 1811 1178 2183 1228; x_wconf 96'>involvement.</span>
+     </span>
+     <span class='ocr_line' id='line_1_13' title="bbox 490 1251 2185 1318; baseline -0.001 -16; x_size 66; x_descenders 17; x_ascenders 17">
+      <span class='ocrx_word' id='word_1_115' title='bbox 490 1255 657 1305; x_wconf 96'>These</span>
+      <span class='ocrx_word' id='word_1_116' title='bbox 692 1255 928 1318; x_wconf 96'>patients</span>
+      <span class='ocrx_word' id='word_1_117' title='bbox 961 1270 1094 1304; x_wconf 96'>were</span>
+      <span class='ocrx_word' id='word_1_118' title='bbox 1131 1253 1201 1303; x_wconf 96'>all</span>
+      <span class='ocrx_word' id='word_1_119' title='bbox 1236 1252 1491 1317; x_wconf 96'>seriously</span>
+      <span class='ocrx_word' id='word_1_120' title='bbox 1528 1252 1604 1313; x_wconf 96'>ill,</span>
+      <span class='ocrx_word' id='word_1_121' title='bbox 1644 1251 1748 1301; x_wconf 96'>and</span>
+      <span class='ocrx_word' id='word_1_122' title='bbox 1785 1251 2094 1316; x_wconf 96'>recognized</span>
+      <span class='ocrx_word' id='word_1_123' title='bbox 2131 1268 2185 1301; x_wconf 96'>as</span>
+     </span>
+     <span class='ocr_line' id='line_1_14' title="bbox 491 1323 2185 1390; baseline -0.002 -13; x_size 65; x_descenders 16; x_ascenders 16">
+      <span class='ocrx_word' id='word_1_124' title='bbox 491 1328 618 1377; x_wconf 95'>such</span>
+      <span class='ocrx_word' id='word_1_125' title='bbox 661 1326 803 1376; x_wconf 95'>from</span>
+      <span class='ocrx_word' id='word_1_126' title='bbox 846 1327 935 1376; x_wconf 95'>the</span>
+      <span class='ocrx_word' id='word_1_127' title='bbox 980 1328 1130 1376; x_wconf 96'>start.</span>
+      <span class='ocrx_word' id='word_1_128' title='bbox 1208 1326 1296 1390; x_wconf 95'>Up</span>
+      <span class='ocrx_word' id='word_1_129' title='bbox 1339 1328 1392 1376; x_wconf 95'>to</span>
+      <span class='ocrx_word' id='word_1_130' title='bbox 1433 1326 1523 1375; x_wconf 96'>the</span>
+      <span class='ocrx_word' id='word_1_131' title='bbox 1565 1327 1779 1390; x_wconf 96'>present</span>
+      <span class='ocrx_word' id='word_1_132' title='bbox 1820 1325 1950 1374; x_wconf 96'>time</span>
+      <span class='ocrx_word' id='word_1_133' title='bbox 1989 1323 2087 1374; x_wconf 96'>five</span>
+      <span class='ocrx_word' id='word_1_134' title='bbox 2130 1324 2185 1373; x_wconf 96'>of</span>
+     </span>
+     <span class='ocr_line' id='line_1_15' title="bbox 487 1397 2184 1464; baseline -0.002 -14; x_size 62; x_descenders 13; x_ascenders 16">
+      <span class='ocrx_word' id='word_1_135' title='bbox 487 1401 634 1450; x_wconf 96'>them</span>
+      <span class='ocrx_word' id='word_1_136' title='bbox 661 1401 791 1450; x_wconf 96'>have</span>
+      <span class='ocrx_word' id='word_1_137' title='bbox 820 1399 927 1450; x_wconf 93'>had</span>
+      <span class='ocrx_word' id='word_1_138' title='bbox 955 1399 1248 1464; x_wconf 92'>apoplectic</span>
+      <span class='ocrx_word' id='word_1_139' title='bbox 1279 1398 1495 1449; x_wconf 96'>strokes.</span>
+      <span class='ocrx_word' id='word_1_140' title='bbox 1565 1397 1720 1448; x_wconf 96'>Cases</span>
+      <span class='ocrx_word' id='word_1_141' title='bbox 1747 1400 1797 1459; x_wconf 95'>4,</span>
+      <span class='ocrx_word' id='word_1_142' title='bbox 1830 1400 1876 1460; x_wconf 96'>8,</span>
+      <span class='ocrx_word' id='word_1_143' title='bbox 1909 1400 1936 1446; x_wconf 96'>9</span>
+      <span class='ocrx_word' id='word_1_144' title='bbox 1967 1397 2071 1447; x_wconf 95'>and</span>
+      <span class='ocrx_word' id='word_1_145' title='bbox 2103 1400 2184 1459; x_wconf 95'>10,</span>
+     </span>
+     <span class='ocr_line' id='line_1_16' title="bbox 488 1471 2187 1538; baseline -0.002 -15; x_size 64; x_descenders 15; x_ascenders 17">
+      <span class='ocrx_word' id='word_1_146' title='bbox 488 1474 660 1523; x_wconf 96'>which</span>
+      <span class='ocrx_word' id='word_1_147' title='bbox 693 1491 780 1523; x_wconf 96'>are</span>
+      <span class='ocrx_word' id='word_1_148' title='bbox 813 1474 902 1523; x_wconf 96'>the</span>
+      <span class='ocrx_word' id='word_1_149' title='bbox 934 1489 1169 1538; x_wconf 96'>younger</span>
+      <span class='ocrx_word' id='word_1_150' title='bbox 1201 1471 1437 1536; x_wconf 96'>patients</span>
+      <span class='ocrx_word' id='word_1_151' title='bbox 1471 1472 1527 1521; x_wconf 96'>of</span>
+      <span class='ocrx_word' id='word_1_152' title='bbox 1558 1471 1648 1522; x_wconf 96'>the</span>
+      <span class='ocrx_word' id='word_1_153' title='bbox 1679 1472 1853 1532; x_wconf 96'>series,</span>
+      <span class='ocrx_word' id='word_1_154' title='bbox 1888 1471 2012 1521; x_wconf 96'>each</span>
+      <span class='ocrx_word' id='word_1_155' title='bbox 2046 1471 2187 1520; x_wconf 96'>show</span>
+     </span>
+     <span class='ocr_line' id='line_1_17' title="bbox 490 1528 2184 1611; baseline -0.001 -15; x_size 66; x_descenders 16; x_ascenders 18">
+      <span class='ocrx_word' id='word_1_156' title='bbox 490 1565 557 1597; x_wconf 95'>an</span>
+      <span class='ocrx_word' id='word_1_157' title='bbox 603 1528 1006 1611; x_wconf 96'>extraordinary</span>
+      <span class='ocrx_word' id='word_1_158' title='bbox 1052 1517 1274 1596; x_wconf 96'>amount</span>
+      <span class='ocrx_word' id='word_1_159' title='bbox 1317 1544 1372 1594; x_wconf 93'>of</span>
+      <span class='ocrx_word' id='word_1_160' title='bbox 1416 1544 1551 1594; x_wconf 93'>total</span>
+      <span class='ocrx_word' id='word_1_161' title='bbox 1599 1560 1792 1609; x_wconf 96'>energy</span>
+      <span class='ocrx_word' id='word_1_162' title='bbox 1837 1543 2184 1608; x_wconf 96'>expenditure</span>
+     </span>
+     <span class='ocr_line' id='line_1_18' title="bbox 488 1602 2185 1684; baseline -0.002 -16; x_size 65; x_descenders 16; x_ascenders 17">
+      <span class='ocrx_word' id='word_1_163' title='bbox 488 1636 579 1684; x_wconf 95'>per</span>
+      <span class='ocrx_word' id='word_1_164' title='bbox 613 1619 838 1682; x_wconf 95'>minute,</span>
+      <span class='ocrx_word' id='word_1_165' title='bbox 872 1602 990 1670; x_wconf 95'>and</span>
+      <span class='ocrx_word' id='word_1_166' title='bbox 1012 1618 1245 1684; x_wconf 96'>judging</span>
+      <span class='ocrx_word' id='word_1_167' title='bbox 1277 1618 1343 1682; x_wconf 96'>by</span>
+      <span class='ocrx_word' id='word_1_168' title='bbox 1377 1618 1517 1668; x_wconf 95'>their</span>
+      <span class='ocrx_word' id='word_1_169' title='bbox 1550 1619 1763 1682; x_wconf 96'>present</span>
+      <span class='ocrx_word' id='word_1_170' title='bbox 1797 1619 2105 1682; x_wconf 96'>symptoms,</span>
+      <span class='ocrx_word' id='word_1_171' title='bbox 2143 1617 2185 1666; x_wconf 96'>it</span>
+     </span>
+     <span class='ocr_line' id='line_1_19' title="bbox 490 1676 2179 1770; baseline -0.003 -25.997; x_size 66; x_descenders 16; x_ascenders 18">
+      <span class='ocrx_word' id='word_1_172' title='bbox 490 1710 653 1744; x_wconf 96'>seems</span>
+      <span class='ocrx_word' id='word_1_173' title='bbox 685 1693 808 1758; x_wconf 96'>only</span>
+      <span class='ocrx_word' id='word_1_174' title='bbox 838 1710 865 1743; x_wconf 95'>a</span>
+      <span class='ocrx_word' id='word_1_175' title='bbox 895 1694 1091 1743; x_wconf 96'>matter</span>
+      <span class='ocrx_word' id='word_1_176' title='bbox 1122 1691 1177 1741; x_wconf 96'>of</span>
+      <span class='ocrx_word' id='word_1_177' title='bbox 1207 1710 1234 1742; x_wconf 96'>a</span>
+      <span class='ocrx_word' id='word_1_178' title='bbox 1266 1676 1679 1770; x_wconf 96'>comparatively</span>
+      <span class='ocrx_word' id='word_1_179' title='bbox 1709 1689 1856 1740; x_wconf 96'>short</span>
+      <span class='ocrx_word' id='word_1_180' title='bbox 1884 1690 2013 1740; x_wconf 95'>time</span>
+      <span class='ocrx_word' id='word_1_181' title='bbox 2043 1690 2179 1739; x_wconf 44'>until</span>
+     </span>
+     <span class='ocr_line' id='line_1_20' title="bbox 489 1763 2185 1828; baseline -0.004 -11; x_size 67; x_descenders 17; x_ascenders 18">
+      <span class='ocrx_word' id='word_1_182' title='bbox 489 1766 658 1817; x_wconf 96'>either</span>
+      <span class='ocrx_word' id='word_1_183' title='bbox 681 1767 770 1817; x_wconf 96'>the</span>
+      <span class='ocrx_word' id='word_1_184' title='bbox 797 1767 951 1816; x_wconf 96'>heart</span>
+      <span class='ocrx_word' id='word_1_185' title='bbox 978 1783 1035 1815; x_wconf 96'>or</span>
+      <span class='ocrx_word' id='word_1_186' title='bbox 1064 1783 1091 1815; x_wconf 93'>a</span>
+      <span class='ocrx_word' id='word_1_187' title='bbox 1117 1763 1462 1815; x_wconf 91'>blood-vessel</span>
+      <span class='ocrx_word' id='word_1_188' title='bbox 1490 1763 1600 1813; x_wconf 92'>will</span>
+      <span class='ocrx_word' id='word_1_189' title='bbox 1626 1763 1743 1828; x_wconf 96'>give</span>
+      <span class='ocrx_word' id='word_1_190' title='bbox 1768 1780 1897 1826; x_wconf 96'>way,</span>
+      <span class='ocrx_word' id='word_1_191' title='bbox 1928 1763 2185 1828; x_wconf 96'>although</span>
+     </span>
+     <span class='ocr_line' id='line_1_21' title="bbox 488 1836 2187 1904; baseline -0.002 -15; x_size 64; x_descenders 16; x_ascenders 16">
+      <span class='ocrx_word' id='word_1_192' title='bbox 488 1857 561 1890; x_wconf 96'>we</span>
+      <span class='ocrx_word' id='word_1_193' title='bbox 598 1840 661 1889; x_wconf 93'>do</span>
+      <span class='ocrx_word' id='word_1_194' title='bbox 696 1839 1045 1904; x_wconf 93'>occasionally</span>
+      <span class='ocrx_word' id='word_1_195' title='bbox 1080 1855 1159 1888; x_wconf 96'>see</span>
+      <span class='ocrx_word' id='word_1_196' title='bbox 1196 1836 1430 1902; x_wconf 96'>patients</span>
+      <span class='ocrx_word' id='word_1_197' title='bbox 1464 1837 1594 1886; x_wconf 96'>with</span>
+      <span class='ocrx_word' id='word_1_198' title='bbox 1626 1853 1749 1901; x_wconf 96'>very</span>
+      <span class='ocrx_word' id='word_1_199' title='bbox 1782 1836 1913 1901; x_wconf 96'>high</span>
+      <span class='ocrx_word' id='word_1_200' title='bbox 1946 1852 2187 1902; x_wconf 96'>pressure</span>
+     </span>
+     <span class='ocr_line' id='line_1_22' title="bbox 488 1909 1771 1977; baseline -0.003 -15; x_size 65; x_descenders 16; x_ascenders 17">
+      <span class='ocrx_word' id='word_1_201' title='bbox 488 1913 854 1977; x_wconf 96'>maintaining</span>
+      <span class='ocrx_word' id='word_1_202' title='bbox 885 1911 1025 1962; x_wconf 96'>their</span>
+      <span class='ocrx_word' id='word_1_203' title='bbox 1058 1911 1240 1962; x_wconf 96'>health</span>
+      <span class='ocrx_word' id='word_1_204' title='bbox 1272 1911 1356 1960; x_wconf 96'>for</span>
+      <span class='ocrx_word' id='word_1_205' title='bbox 1388 1909 1515 1975; x_wconf 96'>long</span>
+      <span class='ocrx_word' id='word_1_206' title='bbox 1544 1909 1771 1974; x_wconf 96'>periods.</span>
+     </span>
+    </p>
+   </div>
+   <div class='ocr_carea' id='block_1_3' title="bbox 489 2021 2185 2061">
+    <p class='ocr_par' id='par_1_4' lang='eng' title="bbox 489 2021 2185 2061">
+     <span class='ocr_line' id='line_1_23' title="bbox 489 2021 2185 2061; baseline -0.004 0; x_size 43.958332; x_descenders 10.989583; x_ascenders 10.989583">
+      <span class='ocrx_word' id='word_1_207' title='bbox 489 2027 671 2061; x_wconf 76'>TABLE</span>
+      <span class='ocrx_word' id='word_1_208' title='bbox 709 2026 920 2060; x_wconf 13'>3,—THE</span>
+      <span class='ocrx_word' id='word_1_209' title='bbox 957 2024 1141 2058; x_wconf 94'>TOTAL</span>
+      <span class='ocrx_word' id='word_1_210' title='bbox 1173 2021 1400 2057; x_wconf 46'>ENERGY</span>
+      <span class='ocrx_word' id='word_1_211' title='bbox 1434 2021 1614 2055; x_wconf 96'>INDEX</span>
+      <span class='ocrx_word' id='word_1_212' title='bbox 1650 2022 1709 2055; x_wconf 83'>IN</span>
+      <span class='ocrx_word' id='word_1_213' title='bbox 1747 2021 2185 2056; x_wconf 88'>HYPERTENSION</span>
+     </span>
+    </p>
+   </div>
+   <div class='ocr_carea' id='block_1_4' title="bbox 478 2091 2182 2585">
+    <p class='ocr_par' id='par_1_5' lang='eng' title="bbox 478 2091 2182 2585">
+     <span class='ocr_line' id='line_1_24' title="bbox 1216 2091 1248 2124; baseline 0 -8; x_size 19.155361; x_descenders 5; x_ascenders 4.1553621">
+      <span class='ocrx_word' id='word_1_214' title='bbox 1216 2091 1248 2124; x_wconf 26'>b</span>
+     </span>
+     <span class='ocr_line' id='line_1_25' title="bbox 1216 2122 1247 2154; baseline 0 0; x_size 54.466087; x_descenders 12; x_ascenders 12.466086">
+      <span class='ocrx_word' id='word_1_215' title='bbox 1216 2122 1247 2154; x_wconf 43'>oo</span>
+     </span>
+     <span class='ocr_line' id='line_1_26' title="bbox 486 2178 1892 2236; baseline 0 -30; x_size 28.924902; x_descenders 4.9249015; x_ascenders 9">
+      <span class='ocrx_word' id='word_1_216' title='bbox 486 2187 554 2231; x_wconf 40'>ie</span>
+      <span class='ocrx_word' id='word_1_217' title='bbox 615 2216 640 2236; x_wconf 34'>5</span>
+      <span class='ocrx_word' id='word_1_218' title='bbox 743 2202 766 2226; x_wconf 55'>4</span>
+      <span class='ocrx_word' id='word_1_219' title='bbox 886 2198 910 2235; x_wconf 50'>4</span>
+      <span class='ocrx_word' id='word_1_220' title='bbox 1021 2198 1097 2236; x_wconf 69'>as</span>
+      <span class='ocrx_word' id='word_1_221' title='bbox 1163 2178 1239 2226; x_wconf 3'>&amp;£qg</span>
+      <span class='ocrx_word' id='word_1_222' title='bbox 1732 2182 1892 2206; x_wconf 87'>emarks</span>
+     </span>
+     <span class='ocr_line' id='line_1_27' title="bbox 486 2221 1238 2272; baseline 0 -13; x_size 42.973766; x_descenders 8.090909; x_ascenders 10.24">
+      <span class='ocrx_word' id='word_1_223' title='bbox 486 2226 554 2259; x_wconf 83'>RA</span>
+      <span class='ocrx_word' id='word_1_224' title='bbox 617 2244 648 2265; x_wconf 37'>sn</span>
+      <span class='ocrx_word' id='word_1_225' title='bbox 738 2221 766 2272; x_wconf 26'>os</span>
+      <span class='ocrx_word' id='word_1_226' title='bbox 876 2241 909 2251; x_wconf 65'>=</span>
+      <span class='ocrx_word' id='word_1_227' title='bbox 1021 2226 1097 2264; x_wconf 40'>Bibs</span>
+      <span class='ocrx_word' id='word_1_228' title='bbox 1164 2226 1238 2259; x_wconf 17'>O18)</span>
+     </span>
+     <span class='ocr_line' id='line_1_28' title="bbox 478 2250 1196 2310; baseline -0.006 -8; x_size 52; x_descenders 8; x_ascenders 13">
+      <span class='ocrx_word' id='word_1_229' title='bbox 478 2265 511 2294; x_wconf 13'>EP</span>
+      <span class='ocrx_word' id='word_1_230' title='bbox 607 2271 639 2302; x_wconf 16'>eich</span>
+      <span class='ocrx_word' id='word_1_231' title='bbox 734 2260 766 2300; x_wconf 25'>aes</span>
+      <span class='ocrx_word' id='word_1_232' title='bbox 876 2258 909 2298; x_wconf 60'>=</span>
+      <span class='ocrx_word' id='word_1_233' title='bbox 1016 2250 1052 2310; x_wconf 45'>aa</span>
+      <span class='ocrx_word' id='word_1_234' title='bbox 1163 2254 1196 2284; x_wconf 43'>a</span>
+     </span>
+     <span class='ocr_line' id='line_1_29' title="bbox 516 2323 2182 2365; baseline 0 -7; x_size 41; x_descenders 7; x_ascenders 10">
+      <span class='ocrx_word' id='word_1_235' title='bbox 516 2323 652 2358; x_wconf 17'>1766.</span>
+      <span class='ocrx_word' id='word_1_236' title='bbox 716 2324 795 2357; x_wconf 0'>182—)</span>
+      <span class='ocrx_word' id='word_1_237' title='bbox 859 2324 937 2359; x_wconf 89'>100</span>
+      <span class='ocrx_word' id='word_1_238' title='bbox 1029 2324 1080 2359; x_wconf 85'>74</span>
+      <span class='ocrx_word' id='word_1_239' title='bbox 1142 2324 1293 2359; x_wconf 94'>20,868</span>
+      <span class='ocrx_word' id='word_1_240' title='bbox 1358 2324 1430 2358; x_wconf 95'>Six</span>
+      <span class='ocrx_word' id='word_1_241' title='bbox 1469 2325 1642 2359; x_wconf 96'>months</span>
+      <span class='ocrx_word' id='word_1_242' title='bbox 1681 2325 1804 2365; x_wconf 94'>later,</span>
+      <span class='ocrx_word' id='word_1_243' title='bbox 1847 2326 2034 2361; x_wconf 93'>cerebral</span>
+      <span class='ocrx_word' id='word_1_244' title='bbox 2072 2325 2182 2360; x_wconf 91'>hem-</span>
+     </span>
+     <span class='ocr_line' id='line_1_30' title="bbox 1413 2370 1605 2410; baseline 0.005 -8; x_size 39; x_descenders 8; x_ascenders 7">
+      <span class='ocrx_word' id='word_1_245' title='bbox 1413 2370 1605 2410; x_wconf 91'>orrhage.</span>
+     </span>
+     <span class='ocr_line' id='line_1_31' title="bbox 515 2411 2182 2454; baseline 0.001 -10; x_size 43; x_descenders 8; x_ascenders 10">
+      <span class='ocrx_word' id='word_1_246' title='bbox 515 2437 537 2444; x_wconf 49'>2</span>
+      <span class='ocrx_word' id='word_1_247' title='bbox 601 2412 652 2445; x_wconf 8'>Abas</span>
+      <span class='ocrx_word' id='word_1_248' title='bbox 716 2411 795 2445; x_wconf 0'>AbGysb</span>
+      <span class='ocrx_word' id='word_1_249' title='bbox 859 2412 937 2447; x_wconf 12'>HOKE.</span>
+      <span class='ocrx_word' id='word_1_250' title='bbox 1028 2411 1080 2446; x_wconf 84'>90</span>
+      <span class='ocrx_word' id='word_1_251' title='bbox 1142 2411 1293 2454; x_wconf 93'>28,760</span>
+      <span class='ocrx_word' id='word_1_252' title='bbox 1355 2412 1487 2454; x_wconf 84'>Hight</span>
+      <span class='ocrx_word' id='word_1_253' title='bbox 1511 2412 1683 2447; x_wconf 96'>months</span>
+      <span class='ocrx_word' id='word_1_254' title='bbox 1708 2414 1832 2454; x_wconf 96'>later,</span>
+      <span class='ocrx_word' id='word_1_255' title='bbox 1860 2414 2047 2448; x_wconf 93'>cerebral</span>
+      <span class='ocrx_word' id='word_1_256' title='bbox 2074 2413 2182 2447; x_wconf 92'>hem-</span>
+     </span>
+     <span class='ocr_line' id='line_1_32' title="bbox 1415 2458 1606 2497; baseline 0.01 -8; x_size 39; x_descenders 8; x_ascenders 7">
+      <span class='ocrx_word' id='word_1_257' title='bbox 1415 2458 1606 2497; x_wconf 91'>orrhage.</span>
+     </span>
+     <span class='ocr_line' id='line_1_33' title="bbox 515 2499 2182 2541; baseline 0.002 -11; x_size 41; x_descenders 7; x_ascenders 10">
+      <span class='ocrx_word' id='word_1_258' title='bbox 515 2500 538 2532; x_wconf 13'>=</span>
+      <span class='ocrx_word' id='word_1_259' title='bbox 602 2499 653 2533; x_wconf 21'>CS)</span>
+      <span class='ocrx_word' id='word_1_260' title='bbox 717 2500 796 2533; x_wconf 30'>Woe</span>
+      <span class='ocrx_word' id='word_1_261' title='bbox 858 2499 938 2534; x_wconf 61'>alae</span>
+      <span class='ocrx_word' id='word_1_262' title='bbox 1029 2499 1081 2534; x_wconf 91'>66</span>
+      <span class='ocrx_word' id='word_1_263' title='bbox 1143 2500 1294 2534; x_wconf 96'>24.288</span>
+      <span class='ocrx_word' id='word_1_264' title='bbox 1359 2499 1431 2534; x_wconf 93'>Six</span>
+      <span class='ocrx_word' id='word_1_265' title='bbox 1471 2502 1643 2534; x_wconf 96'>months</span>
+      <span class='ocrx_word' id='word_1_266' title='bbox 1683 2501 1804 2541; x_wconf 96'>later,</span>
+      <span class='ocrx_word' id='word_1_267' title='bbox 1845 2502 2032 2535; x_wconf 93'>cerebral</span>
+      <span class='ocrx_word' id='word_1_268' title='bbox 2072 2502 2182 2534; x_wconf 91'>hem-</span>
+     </span>
+     <span class='ocr_line' id='line_1_34' title="bbox 1415 2545 1607 2585; baseline 0.005 -8; x_size 40; x_descenders 8; x_ascenders 8">
+      <span class='ocrx_word' id='word_1_269' title='bbox 1415 2545 1607 2585; x_wconf 84'>orrhage.</span>
+     </span>
+    </p>
+   </div>
+   <div class='ocr_carea' id='block_1_5' title="bbox 490 2587 2184 3105">
+    <p class='ocr_par' id='par_1_6' lang='eng' title="bbox 515 2587 2184 2672">
+     <span class='ocr_line' id='line_1_35' title="bbox 515 2587 2184 2629; baseline 0 -8; x_size 41; x_descenders 7; x_ascenders 10">
+      <span class='ocrx_word' id='word_1_270' title='bbox 515 2589 538 2621; x_wconf 42'>at</span>
+      <span class='ocrx_word' id='word_1_271' title='bbox 601 2588 653 2621; x_wconf 46'>SO)</span>
+      <span class='ocrx_word' id='word_1_272' title='bbox 715 2587 794 2621; x_wconf 37'>Daisy</span>
+      <span class='ocrx_word' id='word_1_273' title='bbox 829 2583 842 2632; x_wconf 4'>|</span>
+      <span class='ocrx_word' id='word_1_274' title='bbox 858 2587 938 2621; x_wconf 21'>UD)</span>
+      <span class='ocrx_word' id='word_1_275' title='bbox 1027 2587 1080 2621; x_wconf 82'>84</span>
+      <span class='ocrx_word' id='word_1_276' title='bbox 1142 2587 1294 2628; x_wconf 92'>29,820</span>
+      <span class='ocrx_word' id='word_1_277' title='bbox 1357 2587 1601 2629; x_wconf 96'>Symptoms</span>
+      <span class='ocrx_word' id='word_1_278' title='bbox 1634 2588 1679 2622; x_wconf 96'>of</span>
+      <span class='ocrx_word' id='word_1_279' title='bbox 1710 2589 1965 2623; x_wconf 95'>threatened</span>
+      <span class='ocrx_word' id='word_1_280' title='bbox 1997 2589 2184 2623; x_wconf 96'>cerebral</span>
+     </span>
+     <span class='ocr_line' id='line_1_36' title="bbox 1415 2633 1707 2672; baseline 0.003 -7; x_size 39; x_descenders 7; x_ascenders 7">
+      <span class='ocrx_word' id='word_1_281' title='bbox 1415 2633 1707 2672; x_wconf 96'>hemorrhage.</span>
+     </span>
+    </p>
+
+    <p class='ocr_par' id='par_1_7' lang='eng' title="bbox 514 2674 2180 2715">
+     <span class='ocr_line' id='line_1_37' title="bbox 514 2674 2180 2715; baseline 0.001 -6; x_size 40; x_descenders 6; x_ascenders 10">
+      <span class='ocrx_word' id='word_1_282' title='bbox 514 2677 537 2709; x_wconf 37'>%</span>
+      <span class='ocrx_word' id='word_1_283' title='bbox 598 2676 650 2709; x_wconf 38'>bal</span>
+      <span class='ocrx_word' id='word_1_284' title='bbox 714 2675 794 2709; x_wconf 0'>2ais)</span>
+      <span class='ocrx_word' id='word_1_285' title='bbox 822 2671 834 2719; x_wconf 0'>-</span>
+      <span class='ocrx_word' id='word_1_286' title='bbox 856 2675 936 2709; x_wconf 43'>126)</span>
+      <span class='ocrx_word' id='word_1_287' title='bbox 1026 2675 1078 2709; x_wconf 93'>84</span>
+      <span class='ocrx_word' id='word_1_288' title='bbox 1139 2675 1292 2715; x_wconf 94'>29,820</span>
+      <span class='ocrx_word' id='word_1_289' title='bbox 1356 2674 1428 2709; x_wconf 94'>Six</span>
+      <span class='ocrx_word' id='word_1_290' title='bbox 1456 2677 1630 2710; x_wconf 96'>months</span>
+      <span class='ocrx_word' id='word_1_291' title='bbox 1660 2676 1783 2712; x_wconf 96'>later,</span>
+      <span class='ocrx_word' id='word_1_292' title='bbox 1815 2676 1984 2711; x_wconf 96'>cardiac</span>
+      <span class='ocrx_word' id='word_1_293' title='bbox 2012 2677 2180 2710; x_wconf 95'>failure.</span>
+     </span>
+    </p>
+
+    <p class='ocr_par' id='par_1_8' lang='eng' title="bbox 516 2718 2183 2804">
+     <span class='ocr_line' id='line_1_38' title="bbox 516 2718 2183 2796; baseline 0.002 -45; x_size 42; x_descenders 7; x_ascenders 10">
+      <span class='ocrx_word' id='word_1_294' title='bbox 516 2720 539 2753; x_wconf 95'>6</span>
+      <span class='ocrx_word' id='word_1_295' title='bbox 601 2719 653 2753; x_wconf 95'>59</span>
+      <span class='ocrx_word' id='word_1_296' title='bbox 715 2719 796 2753; x_wconf 95'>220</span>
+      <span class='ocrx_word' id='word_1_297' title='bbox 858 2719 938 2753; x_wconf 96'>140</span>
+      <span class='ocrx_word' id='word_1_298' title='bbox 1028 2718 1081 2752; x_wconf 91'>84</span>
+      <span class='ocrx_word' id='word_1_299' title='bbox 1144 2719 1294 2760; x_wconf 89'>30,240</span>
+      <span class='ocrx_word' id='word_1_300' title='bbox 1357 2718 1444 2754; x_wconf 96'>One</span>
+      <span class='ocrx_word' id='word_1_301' title='bbox 1486 2721 1636 2796; x_wconf 13'>see</span>
+      <span class='ocrx_word' id='word_1_302' title='bbox 1678 2721 1800 2760; x_wconf 96'>later,</span>
+      <span class='ocrx_word' id='word_1_303' title='bbox 1843 2721 2029 2755; x_wconf 92'>cerebral</span>
+      <span class='ocrx_word' id='word_1_304' title='bbox 2073 2720 2183 2755; x_wconf 92'>hem-</span>
+     </span>
+     <span class='ocr_line' id='line_1_39' title="bbox 1415 2771 1606 2804; baseline 0.005 -8; x_size 42.46357; x_descenders 7.4117646; x_ascenders 10.389831">
+      <span class='ocrx_word' id='word_1_305' title='bbox 1415 2771 1606 2804; x_wconf 91'>orrhage.</span>
+     </span>
+    </p>
+
+    <p class='ocr_par' id='par_1_9' lang='eng' title="bbox 517 2806 2183 2892">
+     <span class='ocr_line' id='line_1_40' title="bbox 517 2806 2183 2884; baseline 0.001 -43; x_size 41; x_descenders 6; x_ascenders 11">
+      <span class='ocrx_word' id='word_1_306' title='bbox 517 2808 540 2841; x_wconf 45'>T</span>
+      <span class='ocrx_word' id='word_1_307' title='bbox 602 2807 654 2841; x_wconf 96'>54</span>
+      <span class='ocrx_word' id='word_1_308' title='bbox 716 2807 796 2842; x_wconf 95'>200</span>
+      <span class='ocrx_word' id='word_1_309' title='bbox 859 2806 939 2841; x_wconf 95'>140</span>
+      <span class='ocrx_word' id='word_1_310' title='bbox 1002 2807 1080 2841; x_wconf 91'>108</span>
+      <span class='ocrx_word' id='word_1_311' title='bbox 1143 2806 1295 2847; x_wconf 90'>36,720</span>
+      <span class='ocrx_word' id='word_1_312' title='bbox 1357 2807 1444 2842; x_wconf 96'>One</span>
+      <span class='ocrx_word' id='word_1_313' title='bbox 1486 2808 1635 2884; x_wconf 0'>poo</span>
+      <span class='ocrx_word' id='word_1_314' title='bbox 1677 2808 1801 2850; x_wconf 96'>later,</span>
+      <span class='ocrx_word' id='word_1_315' title='bbox 1844 2809 2031 2842; x_wconf 92'>cerebral</span>
+      <span class='ocrx_word' id='word_1_316' title='bbox 2073 2809 2183 2842; x_wconf 92'>hem-</span>
+     </span>
+     <span class='ocr_line' id='line_1_41' title="bbox 1415 2859 1607 2892; baseline 0.005 -8; x_size 42.46357; x_descenders 7.4117646; x_ascenders 10.389831">
+      <span class='ocrx_word' id='word_1_317' title='bbox 1415 2859 1607 2892; x_wconf 91'>orrhage.</span>
+     </span>
+    </p>
+
+    <p class='ocr_par' id='par_1_10' lang='eng' title="bbox 514 2894 2182 2936">
+     <span class='ocr_line' id='line_1_42' title="bbox 514 2894 2182 2936; baseline -0.001 -7; x_size 41; x_descenders 7; x_ascenders 9">
+      <span class='ocrx_word' id='word_1_318' title='bbox 514 2895 538 2929; x_wconf 36'>SS</span>
+      <span class='ocrx_word' id='word_1_319' title='bbox 602 2895 653 2928; x_wconf 30'>92</span>
+      <span class='ocrx_word' id='word_1_320' title='bbox 714 2894 795 2929; x_wconf 26'>2M</span>
+      <span class='ocrx_word' id='word_1_321' title='bbox 858 2895 938 2929; x_wconf 22'>qe</span>
+      <span class='ocrx_word' id='word_1_322' title='bbox 1028 2894 1080 2929; x_wconf 90'>96</span>
+      <span class='ocrx_word' id='word_1_323' title='bbox 1143 2894 1294 2936; x_wconf 69'>36,480</span>
+      <span class='ocrx_word' id='word_1_324' title='bbox 1358 2894 1601 2935; x_wconf 95'>Symptoms</span>
+      <span class='ocrx_word' id='word_1_325' title='bbox 1628 2895 1672 2929; x_wconf 96'>of</span>
+      <span class='ocrx_word' id='word_1_326' title='bbox 1697 2896 1886 2930; x_wconf 93'>cerebral</span>
+      <span class='ocrx_word' id='word_1_327' title='bbox 1911 2896 2182 2936; x_wconf 91'>angiospasm</span>
+     </span>
+    </p>
+
+    <p class='ocr_par' id='par_1_11' lang='eng' title="bbox 514 2938 2183 3016">
+     <span class='ocr_line' id='line_1_43' title="bbox 514 2938 2183 2981; baseline 0 -8; x_size 42; x_descenders 8; x_ascenders 10">
+      <span class='ocrx_word' id='word_1_328' title='bbox 514 2939 537 2973; x_wconf 35'>9</span>
+      <span class='ocrx_word' id='word_1_329' title='bbox 599 2939 793 2973; x_wconf 32'>35.7180</span>
+      <span class='ocrx_word' id='word_1_330' title='bbox 855 2939 935 2974; x_wconf 50'>1455</span>
+      <span class='ocrx_word' id='word_1_331' title='bbox 997 2938 1078 2972; x_wconf 27'>22207</span>
+      <span class='ocrx_word' id='word_1_332' title='bbox 1140 2938 1292 2979; x_wconf 32'>939/000)</span>
+      <span class='ocrx_word' id='word_1_333' title='bbox 1354 2938 1537 2973; x_wconf 29'>Chronic</span>
+      <span class='ocrx_word' id='word_1_334' title='bbox 1596 2938 2183 2981; x_wconf 0'>nephritis&lt;ssalbuminuric</span>
+     </span>
+     <span class='ocr_line' id='line_1_44' title="bbox 1415 2982 1620 3016; baseline 0.005 -1; x_size 40.212818; x_descenders 7.2128191; x_ascenders 9">
+      <span class='ocrx_word' id='word_1_335' title='bbox 1415 2982 1620 3016; x_wconf 96'>retinitis.</span>
+     </span>
+    </p>
+
+    <p class='ocr_par' id='par_1_12' lang='eng' title="bbox 490 3026 2181 3105">
+     <span class='ocr_line' id='line_1_45' title="bbox 490 3026 2181 3068; baseline 0.001 -9; x_size 42; x_descenders 8; x_ascenders 10">
+      <span class='ocrx_word' id='word_1_336' title='bbox 490 3027 540 3061; x_wconf 94'>10</span>
+      <span class='ocrx_word' id='word_1_337' title='bbox 602 3027 654 3061; x_wconf 94'>56</span>
+      <span class='ocrx_word' id='word_1_338' title='bbox 715 3027 796 3061; x_wconf 96'>280</span>
+      <span class='ocrx_word' id='word_1_339' title='bbox 859 3027 937 3061; x_wconf 96'>140</span>
+      <span class='ocrx_word' id='word_1_340' title='bbox 1002 3026 1081 3061; x_wconf 96'>120</span>
+      <span class='ocrx_word' id='word_1_341' title='bbox 1143 3027 1294 3063; x_wconf 95'>50,400</span>
+      <span class='ocrx_word' id='word_1_342' title='bbox 1357 3026 1527 3061; x_wconf 94'>Serious</span>
+      <span class='ocrx_word' id='word_1_343' title='bbox 1591 3028 1826 3068; x_wconf 94'>symptoms</span>
+      <span class='ocrx_word' id='word_1_344' title='bbox 1889 3027 1935 3060; x_wconf 85'>of</span>
+      <span class='ocrx_word' id='word_1_345' title='bbox 1996 3028 2181 3062; x_wconf 85'>cerebral</span>
+     </span>
+     <span class='ocr_line' id='line_1_46' title="bbox 1415 3071 1791 3105; baseline 0.005 -2; x_size 40.212818; x_descenders 7.2128191; x_ascenders 9">
+      <span class='ocrx_word' id='word_1_346' title='bbox 1415 3071 1791 3105; x_wconf 96'>arteriosclerosis.</span>
+     </span>
+    </p>
+   </div>
+   <div class='ocr_carea' id='block_1_6' title="bbox 486 3172 2184 3737">
+    <p class='ocr_par' id='par_1_13' lang='eng' title="bbox 486 3172 2184 3677">
+     <span class='ocr_line' id='line_1_47' title="bbox 558 3172 2182 3238; baseline -0.001 -15; x_size 66; x_descenders 16; x_ascenders 18">
+      <span class='ocrx_word' id='word_1_347' title='bbox 558 3174 607 3223; x_wconf 95'>A</span>
+      <span class='ocrx_word' id='word_1_348' title='bbox 643 3175 831 3226; x_wconf 95'>review</span>
+      <span class='ocrx_word' id='word_1_349' title='bbox 866 3174 922 3224; x_wconf 96'>of</span>
+      <span class='ocrx_word' id='word_1_350' title='bbox 957 3174 1046 3224; x_wconf 96'>the</span>
+      <span class='ocrx_word' id='word_1_351' title='bbox 1083 3172 1278 3238; x_wconf 96'>figures</span>
+      <span class='ocrx_word' id='word_1_352' title='bbox 1312 3173 1369 3222; x_wconf 96'>in</span>
+      <span class='ocrx_word' id='word_1_353' title='bbox 1406 3172 1570 3223; x_wconf 66'>Table</span>
+      <span class='ocrx_word' id='word_1_354' title='bbox 1609 3175 1636 3221; x_wconf 92'>3</span>
+      <span class='ocrx_word' id='word_1_355' title='bbox 1672 3173 1851 3223; x_wconf 90'>makés</span>
+      <span class='ocrx_word' id='word_1_356' title='bbox 1888 3173 1930 3223; x_wconf 95'>it</span>
+      <span class='ocrx_word' id='word_1_357' title='bbox 1968 3175 2021 3223; x_wconf 96'>at</span>
+      <span class='ocrx_word' id='word_1_358' title='bbox 2057 3190 2182 3223; x_wconf 96'>once</span>
+     </span>
+     <span class='ocr_line' id='line_1_48' title="bbox 488 3245 2182 3313; baseline -0.001 -16; x_size 65; x_descenders 16; x_ascenders 17">
+      <span class='ocrx_word' id='word_1_359' title='bbox 488 3250 746 3313; x_wconf 95'>apparent</span>
+      <span class='ocrx_word' id='word_1_360' title='bbox 779 3248 897 3297; x_wconf 96'>how</span>
+      <span class='ocrx_word' id='word_1_361' title='bbox 931 3247 1228 3311; x_wconf 96'>important</span>
+      <span class='ocrx_word' id='word_1_362' title='bbox 1261 3247 1305 3296; x_wconf 96'>it</span>
+      <span class='ocrx_word' id='word_1_363' title='bbox 1335 3245 1379 3295; x_wconf 96'>is</span>
+      <span class='ocrx_word' id='word_1_364' title='bbox 1414 3246 1533 3296; x_wconf 96'>that</span>
+      <span class='ocrx_word' id='word_1_365' title='bbox 1566 3263 1640 3296; x_wconf 95'>we</span>
+      <span class='ocrx_word' id='word_1_366' title='bbox 1674 3246 1886 3297; x_wconf 95'>include</span>
+      <span class='ocrx_word' id='word_1_367' title='bbox 1922 3246 2011 3296; x_wconf 93'>the</span>
+      <span class='ocrx_word' id='word_1_368' title='bbox 2047 3263 2182 3296; x_wconf 93'>com-</span>
+     </span>
+     <span class='ocr_line' id='line_1_49' title="bbox 486 3319 2184 3386; baseline -0.001 -16; x_size 66; x_descenders 17; x_ascenders 17">
+      <span class='ocrx_word' id='word_1_369' title='bbox 486 3322 625 3386; x_wconf 93'>plete</span>
+      <span class='ocrx_word' id='word_1_370' title='bbox 656 3321 963 3371; x_wconf 89'>triad—the</span>
+      <span class='ocrx_word' id='word_1_371' title='bbox 990 3320 1288 3370; x_wconf 96'>maximum</span>
+      <span class='ocrx_word' id='word_1_372' title='bbox 1317 3336 1576 3385; x_wconf 88'>pressure,</span>
+      <span class='ocrx_word' id='word_1_373' title='bbox 1605 3319 1695 3369; x_wconf 95'>the</span>
+      <span class='ocrx_word' id='word_1_374' title='bbox 1723 3319 2013 3368; x_wconf 92'>minimum</span>
+      <span class='ocrx_word' id='word_1_375' title='bbox 2043 3335 2184 3384; x_wconf 91'>pres-</span>
+     </span>
+     <span class='ocr_line' id='line_1_50' title="bbox 489 3360 2182 3458; baseline -0.001 -14; x_size 65; x_descenders 16; x_ascenders 17">
+      <span class='ocrx_word' id='word_1_376' title='bbox 489 3412 606 3445; x_wconf 96'>sure</span>
+      <span class='ocrx_word' id='word_1_377' title='bbox 639 3394 744 3444; x_wconf 96'>and</span>
+      <span class='ocrx_word' id='word_1_378' title='bbox 773 3394 861 3443; x_wconf 88'>the</span>
+      <span class='ocrx_word' id='word_1_379' title='bbox 894 3392 1316 3458; x_wconf 88'>pulse-rate—in</span>
+      <span class='ocrx_word' id='word_1_380' title='bbox 1349 3392 1502 3443; x_wconf 96'>order</span>
+      <span class='ocrx_word' id='word_1_381' title='bbox 1532 3360 1651 3442; x_wconf 96'>that</span>
+      <span class='ocrx_word' id='word_1_382' title='bbox 1682 3409 1756 3442; x_wconf 96'>we</span>
+      <span class='ocrx_word' id='word_1_383' title='bbox 1787 3409 1909 3457; x_wconf 95'>may</span>
+      <span class='ocrx_word' id='word_1_384' title='bbox 1940 3392 2121 3442; x_wconf 96'>obtain</span>
+      <span class='ocrx_word' id='word_1_385' title='bbox 2155 3409 2182 3442; x_wconf 96'>a</span>
+     </span>
+     <span class='ocr_line' id='line_1_51' title="bbox 488 3464 2181 3530; baseline -0.001 -14; x_size 66; x_descenders 16; x_ascenders 18">
+      <span class='ocrx_word' id='word_1_386' title='bbox 488 3467 705 3518; x_wconf 96'>definite</span>
+      <span class='ocrx_word' id='word_1_387' title='bbox 736 3466 853 3517; x_wconf 96'>idea</span>
+      <span class='ocrx_word' id='word_1_388' title='bbox 882 3467 937 3516; x_wconf 96'>of</span>
+      <span class='ocrx_word' id='word_1_389' title='bbox 966 3466 1054 3516; x_wconf 96'>the</span>
+      <span class='ocrx_word' id='word_1_390' title='bbox 1084 3465 1508 3516; x_wconf 96'>cardiovascular</span>
+      <span class='ocrx_word' id='word_1_391' title='bbox 1537 3482 1730 3530; x_wconf 96'>energy</span>
+      <span class='ocrx_word' id='word_1_392' title='bbox 1760 3464 2048 3529; x_wconf 96'>expended,</span>
+      <span class='ocrx_word' id='word_1_393' title='bbox 2079 3464 2181 3515; x_wconf 96'>and</span>
+     </span>
+     <span class='ocr_line' id='line_1_52' title="bbox 489 3537 2182 3590; baseline -0.002 0; x_size 66.27639; x_descenders 16.276392; x_ascenders 18">
+      <span class='ocrx_word' id='word_1_394' title='bbox 489 3540 545 3590; x_wconf 96'>of</span>
+      <span class='ocrx_word' id='word_1_395' title='bbox 592 3540 681 3590; x_wconf 96'>the</span>
+      <span class='ocrx_word' id='word_1_396' title='bbox 729 3540 897 3590; x_wconf 96'>strain</span>
+      <span class='ocrx_word' id='word_1_397' title='bbox 944 3538 1116 3589; x_wconf 96'>under</span>
+      <span class='ocrx_word' id='word_1_398' title='bbox 1163 3537 1334 3615; x_wconf 96'>which</span>
+      <span class='ocrx_word' id='word_1_399' title='bbox 1379 3538 1468 3589; x_wconf 96'>the</span>
+      <span class='ocrx_word' id='word_1_400' title='bbox 1516 3538 1668 3588; x_wconf 96'>heart</span>
+      <span class='ocrx_word' id='word_1_401' title='bbox 1717 3537 1822 3588; x_wconf 95'>and</span>
+      <span class='ocrx_word' id='word_1_402' title='bbox 1870 3538 1959 3588; x_wconf 89'>the</span>
+      <span class='ocrx_word' id='word_1_403' title='bbox 2005 3537 2182 3588; x_wconf 89'>blood-</span>
+     </span>
+     <span class='ocr_line' id='line_1_53' title="bbox 488 3612 1083 3677; baseline -0.005 -14; x_size 66; x_descenders 16; x_ascenders 18">
+      <span class='ocrx_word' id='word_1_404' title='bbox 488 3613 676 3663; x_wconf 96'>vessels</span>
+      <span class='ocrx_word' id='word_1_405' title='bbox 707 3630 794 3663; x_wconf 95'>are</span>
+      <span class='ocrx_word' id='word_1_406' title='bbox 823 3612 1083 3677; x_wconf 95'>laboring.</span>
+     </span>
+    </p>
+
+    <p class='ocr_par' id='par_1_14' lang='eng' title="bbox 549 3697 1066 3737">
+     <span class='ocr_line' id='line_1_54' title="bbox 549 3697 1066 3737; baseline -0.002 0; x_size 52.733208; x_descenders 13.733206; x_ascenders 12">
+      <span class='ocrx_word' id='word_1_407' title='bbox 549 3698 662 3737; x_wconf 96'>4502</span>
+      <span class='ocrx_word' id='word_1_408' title='bbox 699 3697 830 3737; x_wconf 95'>Fifth</span>
+      <span class='ocrx_word' id='word_1_409' title='bbox 866 3698 1066 3737; x_wconf 96'>Avenue.</span>
+     </span>
+    </p>
+   </div>
+  </div>
+ </body>
+</html>

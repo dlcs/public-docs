@@ -8,3 +8,5 @@ Downloaded at `full/max` from the Wellcome IIIF Image API, 2026-09-13.
 `alto/` holds METS-ALTO XML generated from these images with Tesseract 5.4 (`tesseract page.jpg out alto`),
 pre-staged here so the searchable-manifest recipe is runnable without waiting on a local OCR pass —
 the recipe also shows generating these live.
+
+`hocr/` and `text/` hold Tesseract hOCR and plain-text output for the same pages (pages 7 and 8 are blank), used to check which text formats the pipeline indexes.

@@ -238,6 +238,25 @@ Once this process has finished, the result would be:
 
 ## Session 8 (2026-12-04) — PARKED: text, PDF and transcription links (#678)
 
+**PROMOTED later the same day (PR #30).** After stage's text services came back, public manifests from the
+text pipeline DID carry both `rendering` links (PDF 200 `%PDF-1.7`, text 200) and line/word `annotations` on
+canvases with text (`/15/ocr-recipe`, and `/15/energy-index` once re-saved; stage still 0.11.0 / 1.14.0).
+The section is now on pipelines.mdx with wire-confirmed shapes, and the recipe caution is gone. Two claims
+below were NOT promoted because they are source-only: the PDF appearing only for image canvases, and authored
+`rendering`/`service`/`annotations` entries being kept.
+
+Text formats, wire-checked the same day: ALTO and hOCR are indexed (hOCR recognised by a mediaType containing
+`hocr`, or the word in the label); plain text ends `CompletedNoOperation` "No text resources found".
+W3C TextualBody annotations as an indexed format: in text-services source, not wire-checked. Original
+usage/enrichment.mdx sentence, replaced in PR #30: "Formats include plain text, METS-ALTO, hOCR and W3C
+TextualBody annotations." The next sentence was also replaced (the platform now does generate the services):
+"Currently these services would sit outside the platform, but in a future version, the platform will generate
+search services from text-bearing adjuncts."
+
+Original recipe caution, removed in PR #30: "The PDF (and the raw extracted text, and word/line-level
+annotation pages) is **generated but may not yet be linked from the public Manifest**. Linking was added under
+iiif-presentation #678, but the links were not present on Manifests we tested in December 2026."
+
 Source-verified in iiif-presentation v0.11.0+ (`TextManifestAugmentor.AddRendering` / `AddCanvasAnnotations`)
 and text-services v2.0.0 (`TextAugmentedRequest.cs`), but **not present on the wire on stage** on 2026-12-04
 (stage = iiif-presentation 0.11.0; public manifests from the text pipeline had a SearchService2 but
