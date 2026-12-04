@@ -17,7 +17,7 @@ reprocessing: roles some↔none reprocesses.
 See `scratch/api-doc/iiif.md`, "Session 8" (replaced text preserved there, with code citations).
 Hierarchical POST/PUT · four-way write table · agreement rule + body `id` table · slug characters ·
 201 + Location on all creates · publicId settable · choiceOrder rules · text/PDF/transcription links
-(pipelines + recipe; recipe caution removed) · access-controlled assets in stored manifests.
+(written, then PARKED in scratch/api-doc/pipelines.md after a negative wire result; recipe caution reworded, not removed) · access-controlled assets in stored manifests.
 
 ## Block 3 — statements that had become false
 Adjunct access control (now inherited from the asset) · upscaling (`max` never upscaled, AllowUpscaling) ·
@@ -29,9 +29,9 @@ adjunct probe service (adjuncts.mdx access-control note).
 
 ## New / changed samples
 New: `p05_customer/delete_images.py`, `p19_custom_headers/download_filename.py`,
-`p22_iiif/hierarchical_writes.py`. Helpers: `put_iiif_resource` / `post_iiif_resource` gain `extras=False`.
+`p22_iiif/hierarchical_writes.py`. Helpers: `put_iiif_resource` / `post_iiif_resource` gain `show_extras=False`.
 Changed: p04 entrypoint, p05 get_and_add_spaces, p06 space, p09 batch (both), p16 named_query_outputs,
-p17 single_asset_manifest, recipe step 4 and step 5.
+p17 single_asset_manifest, recipe step 5 (a step 4 change was made and reverted with the parked links).
 
 ## Findings to raise with the team
 1. **Bulk PATCH of `roles` now reingests synchronously** for members moving between roles and no roles
