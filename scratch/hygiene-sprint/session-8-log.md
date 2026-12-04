@@ -99,3 +99,29 @@ latest tags (1.15.3 / 0.12.0); anything first shipped after those versions is so
 - asset-queries.mdx caution re-checked against v1.15.3 `AssetFilter`: still accurate (no tags / roles / id
   filters), left in place. `deleteFrom` stays undocumented per the session-5 PO ruling.
 - #677 repro comment posted on the issue.
+
+## Adjuncts page audit (2026-12-04) — Block 5 input, nothing changed on the page
+
+Audit of `adjuncts.mdx` against protagonist v1.15.3 (`API/Features/Adjuncts/*`, `API/Converters/AdjunctConverter.cs`,
+`DLCS.HydraModel/Adjunct.cs`) plus a probe on stage (1.14.0, customer 15, throwaway asset `s8-adj-probe`, cleaned up).
+PO decision: fix these in the room with Jack and Donald, not solo. Cards: `session-9-access-control-and-adjuncts.md`.
+
+Wire results:
+- POST two new external adjuncts → 201; a `roles` property in the body is not stored or returned.
+- POST one existing + one new → **409** "Create failed. Adjunct or adjuncts with id(s) in (e1,e3) already exists";
+  the new one was not created. So a POST never returns 200 (contradicts the XC-12 wording on the page).
+- POST and PUT with an `@id` naming a different asset → 201 / 200 (ignored).
+- POST and PUT to a missing asset → **404** "Asset with id '…' not found" (not in the tables).
+- Direct POST and PUT with `origin` → 201, `ingesting: true`, no `size`, no `batch`, no `finished`; later
+  `size` 129, `ingesting: false`, `error: ""`, still no `batch`.
+- PUT of that hosted adjunct with `externalId` → 200, `publicId` becomes the external URL.
+- POST without `id` → 400 "Adjunct identifier could not be found"; without origin/externalId → 400; without
+  `mediaType` → 400.
+- Response shape: member `@context` is `https://api…/contexts/Adjunct.jsonld`; unset properties are omitted.
+
+Inaccuracies (7): multi-POST 200; missing 404s; `@id` "must match"; field table `id` "not allowed" on POST
+from origin; `batch` link in the direct-create example; `externalId` "only valid when creating"; `null`
+properties and `future.json` context in examples.
+Speculative (4): default label for platform-generated adjuncts; origin not allowed via a pipeline; batches
+archived after a year; field-table preamble. No protagonist issue covers any of these; XC-12, ADJ-12,
+ADJ-17 and ADJ-18 in the register are the nearest records.
