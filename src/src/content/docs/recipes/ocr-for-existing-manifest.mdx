@@ -93,7 +93,7 @@ For each Canvas in `items`, the process:
 4. converts the result to **METS-ALTO** or **hOCR**, if it is not one of those already;
 5. saves the file to an HTTP(S) or S3 location that the platform can fetch from.
 
-Only now does the process look at `paintedResources`, to find out which asset each Canvas belongs to. Each entry names the Canvas it paints in `canvasPainting.canvasId`, and that value is the Canvas `id` in `items`:
+The process uses `paintedResources` for one thing: to find out which asset each Canvas belongs to. Each entry names the Canvas it paints in `canvasPainting.canvasId`. For a Canvas the platform created from an asset, that value is the Canvas `id` in `items`:
 
 ```json
 {
@@ -111,7 +111,9 @@ Only now does the process look at `paintedResources`, to find out which asset ea
 }
 ```
 
-The process requires exactly one asset per Canvas, and rejects a Manifest where that is not true (a Canvas with a [Choice](../../api-doc/iiif-manifests#paintedresources-and-canvaspainting) of images, or a Canvas whose image is not a platform asset).
+A Canvas that arrived with its own `id` (a Manifest authored elsewhere and then saved to the platform) keeps that `id` in `items`; its entry then has a different, platform-minted `canvasId` and records the authored one as `canvasOriginalId`. So the process matches a Canvas on either property.
+
+The process requires exactly one asset per Canvas, and rejects a Manifest where that is not true (a Canvas with a [Choice](../../api-doc/iiif-manifests#paintedresources-and-canvaspainting) of images, or a Canvas whose image is not a platform asset). It makes this check first, before any OCR is run, so that it never does the work for a Manifest it cannot hand results back for.
 
 At the end of this step the process holds, for each page, a Canvas `id`, an asset, and the location of an OCR file. Everything that follows turns that list into this adjunct on each asset:
 
@@ -233,7 +235,7 @@ Until `reprocess` exists, the Manifest can be refreshed after approach 1 or 2 by
 Do everything through the Manifest, with no calls to the asset API. This is the same mechanism the [searchable Manifest recipe](../searchable-manifest) uses at creation, applied to a Manifest that already exists:
 
 1. GET the API view, and keep its `ETag`.
-2. In each `paintedResources` entry, add the adjunct to the asset.
+2. In each `paintedResources` entry, add the adjunct to the asset's `adjuncts` array, keeping the adjuncts that are already there.
 3. Add the `pipeline` property.
 4. PUT the whole Manifest back, with the ETag in `If-Match`.
 
@@ -268,6 +270,10 @@ Do everything through the Manifest, with no calls to the asset API. This is the 
 }
 ```
 
+<Aside type="danger" title="The adjuncts array replaces">
+The `adjuncts` array you send for an asset **replaces** that asset's adjuncts. An adjunct the asset already has, and that you leave out of the array, is deleted. Always start from the array in the API view and add to it. Leaving the `adjuncts` property out altogether leaves the asset's adjuncts alone.
+</Aside>
+
 *Proposed ([#661](https://github.com/dlcs/iiif-presentation/issues/661)).* Today this PUT is rejected with `400 Bad Request`, "Canvas painting with id … cannot contain an annotation body". The canvases in the API view carry the painting annotations the platform generated, and an update does not accept those back alongside `paintedResources`.
 
 <LinkCard
@@ -281,7 +287,8 @@ Do everything through the Manifest, with no calls to the asset API. This is the 
 The update succeeds if the body is cut down before the PUT:
 
 - each Canvas in `items` becomes an empty placeholder, `{ "id": ..., "type": "Canvas" }`;
-- each `paintedResources` entry carries only the asset's `id` and `space`, its `adjuncts`, and the `canvasId`, `canvasOrder` and `label` from `canvasPainting`.
+- each `paintedResources` entry carries only the asset's `id` and `space`, its `adjuncts`, and the properties of `canvasPainting` that place it (`canvasId`, `canvasOrder`, and `choiceOrder`, `label` and `target` where present);
+- each adjunct the asset already has is cut down to the properties that can be sent (`id`, `origin` or `externalId`, `@type`, `mediaType`, `iiifLink` and so on), and kept in the array.
 
 ```json
 {
@@ -310,7 +317,7 @@ The update succeeds if the body is cut down before the PUT:
 }
 ```
 
-This returns `202 Accepted`. The adjuncts are created, the Canvas `id`s are unchanged, and the pipeline finishes `Completed`. It is a workaround and not the recipe, because the process has to know which parts of the Manifest to throw away, and anything else on the canvases would have to be put back by hand.
+This returns `202 Accepted`. The adjuncts are created, adjuncts the assets already had are kept, the Canvas `id`s are unchanged, and the pipeline finishes `Completed`. It is a workaround and not the recipe, because the process has to know which parts of the Manifest to throw away, and anything else on the canvases would have to be put back by hand. As written it assumes every painted resource is a platform asset.
 
 <LinkCard
   title="💻 Approach 3 as it works today"
@@ -342,5 +349,5 @@ These are for the platform team, and are the reason the recipe is published as a
 
 - **`reprocess` (#680):** the path, the use of `If-Match`, and the response are taken from the issue and are not final. Should the response be `202 Accepted` with the API view, as for an update that requests a pipeline?
 - **What the round trip must accept (#661):** approach 3 sends back, unchanged, canvases with generated painting annotations and `paintedResources` entries whose `asset` is the full expanded asset. Which of those should the platform ignore, and which should it compare with what it would generate?
-- **Adjuncts in a round trip:** once assets have adjuncts, the API view returns them inside `paintedResources[].asset.adjuncts` with read-only properties (`@id`, `publicId`, `size`, `batch` and so on). If a client sends that array back with one adjunct added, does the array replace the asset's adjuncts or add to them? Today an empty array deletes them all.
+- **Adjuncts in a round trip:** the `adjuncts` array replaces the asset's adjuncts, so a client must send back the ones it wants to keep. The API view returns them with read-only properties (`@id`, `publicId`, `size`, `batch` and so on). Should the round trip accept those as they are, so that a client can add one adjunct without first stripping the others? And is replace-by-omission the right default for a process that only wants to add?
 - **Recreating a Manifest mints new Canvas `id`s.** An OCR process that keys its results by Canvas `id` must read the Manifest again after any delete and recreate.

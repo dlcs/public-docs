@@ -10,9 +10,10 @@ ordinary IIIF Presentation 3:
     searchable-manifest recipe; hOCR would do equally well);
   - save the ALTO somewhere the platform can fetch it from, over HTTP(S) or S3.
 
-Only at the end does it use the platform's extra "paintedResources" property,
-to find out which asset each Canvas belongs to. The result is a list of
-(canvas, asset, OCR location) that the next steps turn into adjuncts.
+The platform's extra "paintedResources" property is used for one thing: to
+find out which asset each Canvas belongs to. The process checks that up front,
+so that it does not OCR a Manifest it cannot hand results back for. The result
+is a list of (canvas, asset, OCR location) that the next steps turn into adjuncts.
 """
 import json
 import os
@@ -26,19 +27,40 @@ out_dir = os.path.dirname(OCR_RESULTS)
 os.makedirs(out_dir, exist_ok=True)
 
 # The process has API credentials, so it asks for the API view (Show-Extras).
-# Everything up to "Match canvases to assets" would work on any public Manifest.
 manifest = get_iiif_resource(manifest_url).json()
+
+
+def asset_for(canvas):
+    """The one platform asset painted on this canvas, from "paintedResources".
+
+    Each entry names its canvas in canvasPainting.canvasId. A canvas that came
+    with its own id (a Manifest authored elsewhere) keeps that id in "items",
+    and the entry records it as canvasOriginalId - so match on either."""
+    painted = [
+        pr for pr in manifest["paintedResources"]
+        if canvas["id"] in (pr["canvasPainting"].get("canvasId"),
+                            pr["canvasPainting"].get("canvasOriginalId"))
+    ]
+    if len(painted) != 1 or "asset" not in painted[0]:
+        raise SystemExit(f"{canvas['id']} does not have exactly one platform asset - "
+                         "this process cannot handle this Manifest")
+    return painted[0]
 
 
 def first_image_service(canvas):
     """The image service of the first image painted onto the canvas."""
     body = canvas["items"][0]["items"][0]["body"]
-    for service in body["service"]:
-        if service.get("type") == "ImageService3":
-            return service["id"]
+    services = body["service"]
+    v3 = [s["id"] for s in services if s.get("type") == "ImageService3"]
+    v2 = [s["@id"] for s in services if s.get("@type") == "ImageService2"]
+    return (v3 + v2)[0]
 
 
-ocr_by_canvas = {}
+# Check first, before any OCR is paid for: exactly one asset per canvas
+painted_by_canvas = {canvas["id"]: asset_for(canvas) for canvas in manifest["items"]}
+
+# From here to the end of the loop is plain IIIF: it would work on any Manifest
+results = []
 for index, canvas in enumerate(manifest["items"]):
     image_url = f"{first_image_service(canvas)}/full/max/0/default.jpg"
     image_file = os.path.join(out_dir, f"{index + 1:04d}.jpg")
@@ -53,20 +75,13 @@ for index, canvas in enumerate(manifest["items"]):
 
     # Your process now uploads alto_file to a location the platform can read.
     # This recipe uses copies already published with the documentation site.
-    ocr_by_canvas[canvas["id"]] = f"{FIXTURE_BASE}/alto/{index + 1:04d}.xml"
+    location = f"{FIXTURE_BASE}/alto/{index + 1:04d}.xml"
 
-# Match canvases to assets. Each paintedResources entry says which canvas an
-# asset is painted on; the process insists on exactly one asset per canvas.
-results = []
-for canvas_id, location in ocr_by_canvas.items():
-    painted = [pr for pr in manifest["paintedResources"]
-               if pr["canvasPainting"]["canvasId"] == canvas_id and "asset" in pr]
-    if len(painted) != 1:
-        raise SystemExit(f"{canvas_id} has {len(painted)} assets - this process needs exactly one")
+    painted = painted_by_canvas[canvas["id"]]
     results.append({
-        "canvasId": canvas_id,
-        "label": painted[0]["canvasPainting"]["label"],
-        "asset": painted[0]["asset"]["@id"],
+        "canvasId": painted["canvasPainting"]["canvasId"],
+        "label": painted["canvasPainting"].get("label") or canvas.get("label") or {"en": [f"canvas {index + 1}"]},
+        "asset": painted["asset"]["@id"],
         "location": location
     })
 

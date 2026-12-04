@@ -24,6 +24,10 @@ python -m recipes.ocr_existing_manifest.refresh_today                         # 
   `refresh_today` after step 2 or step 3 to make the Manifest pick up the adjuncts.
 - Saving a Manifest's API view back unchanged (step 4) is the subject of
   iiif-presentation #661.
+- The `adjuncts` array sent with a Manifest (steps 4 and 4b) REPLACES each asset's
+  adjuncts. Both scripts keep the adjuncts an asset already has; do the same in
+  your own code, or they will be deleted.
+- The scripts assume every painted resource in the Manifest is a platform asset.
 
 Step 1 needs **Tesseract**, as in the searchable-manifest recipe (it reuses that
 recipe's `ocr.py`; see its README for installation). Step 1 writes the page

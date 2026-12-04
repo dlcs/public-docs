@@ -11,10 +11,13 @@ from recipes.ocr_existing_manifest.recipe_settings import (
     customer, space, PAGES, FIXTURE_BASE, asset_id_prefix,
     manifest_slug, manifest_path, presentation_host)
 
-# 1. Register the page images as assets (one batch), unless already there
-first = get_cloud_services_resource(
-    f"/customers/{customer}/spaces/{space}/images/{asset_id_prefix}_{PAGES[0]}")
-if first.status_code != 200:
+# 1. Register any of the page images that are not already assets (one batch)
+missing = [
+    page for page in PAGES
+    if get_cloud_services_resource(
+        f"/customers/{customer}/spaces/{space}/images/{asset_id_prefix}_{page}").status_code != 200
+]
+if missing:
     members = [
         {
             "id": f"{asset_id_prefix}_{page}",
@@ -24,7 +27,7 @@ if first.status_code != 200:
             "string1": asset_id_prefix,
             "number1": int(page),
         }
-        for page in PAGES
+        for page in missing
     ]
     batch = post_resource(f"/customers/{customer}/queue", {"member": members}).json()
     while True:
@@ -33,6 +36,8 @@ if first.status_code != 200:
         if b["completed"] + b["errors"] >= b["count"]:
             break
         time.sleep(5)
+    if b["errors"]:
+        raise SystemExit(f"{b['errors']} of the images failed to register - see {batch['@id']}")
 
 # 2. Remove any OCR adjuncts left by a previous run of this recipe
 post_resource(f"/customers/{customer}/deleteAdjuncts", {
@@ -66,4 +71,6 @@ r = put_iiif_resource(manifest_path, {
     ]
 })
 print(f"Manifest created: {r.status_code}")
+if r.status_code >= 300:
+    raise SystemExit(r.text)
 print("Public manifest:", r.json()["publicId"])
