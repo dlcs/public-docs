@@ -1,0 +1,353 @@
+---
+title: "Adding OCR to an existing Manifest"
+sidebar:
+  label: OCR for an existing Manifest
+  order: 2
+  badge:
+    text: Provisional
+    variant: caution
+---
+
+import { Aside, LinkCard } from '@astrojs/starlight/components';
+
+<Aside type="caution" title="Provisional recipe">
+This recipe is a draft, published to help settle the shape of the API. **Parts of it do not work yet.** Each step says whether it works today or is proposed:
+
+- the `reprocess` operation used by approaches 1 and 2 is proposed in [iiif-presentation #680](https://github.com/dlcs/iiif-presentation/issues/680);
+- approach 3 depends on being able to save a Manifest's API view back unchanged, which is not possible yet ([iiif-presentation #661](https://github.com/dlcs/iiif-presentation/issues/661)).
+
+Request shapes marked *proposed* may change. For a recipe that works end to end today, see [From images to a searchable Manifest](../searchable-manifest).
+</Aside>
+
+You already have a Manifest on the platform, built from assets the platform manages. It has no text. An OCR process, written by you and running outside the platform, is going to read the pages and produce text for them. This recipe shows how that process hands its results back, so that the Manifest gains the OCR as linked resources and becomes searchable.
+
+It differs from the [searchable Manifest recipe](../searchable-manifest), where the OCR exists before the Manifest is created and everything happens in one call. Here the Manifest comes first and the OCR arrives later.
+
+<LinkCard
+  title="💻 OCR for an existing Manifest recipe"
+  href="https://github.com/dlcs/public-docs/blob/main/dlcs-docs-client/recipes/ocr_existing_manifest/README.md"
+  description="The stand-in OCR process and one script per approach"
+/>
+
+## How it works
+
+The OCR process is given one thing: **the URL of a Manifest**. It then works in two halves.
+
+1. **Reading and recognising.** This half needs nothing from the platform beyond ordinary IIIF. It would work on any IIIF Presentation 3 Manifest.
+2. **Handing back.** This half uses the platform's API to attach each page of OCR to its asset as an [Adjunct](../../api-doc/adjuncts), and to make the Manifest show and index the result.
+
+There are three ways to do the second half. They end in the same place:
+
+| | Approach | Calls | Works today? |
+|:--|:--|:--|:--|
+| 1 | [One adjunct request per asset](#approach-1-one-adjunct-per-asset), then refresh the Manifest | one per page, plus one | Adjuncts yes; refresh is proposed |
+| 2 | [One adjunct batch](#approach-2-one-adjunct-batch), then refresh the Manifest | two | Batch yes; refresh is proposed |
+| 3 | [Update the Manifest itself](#approach-3-update-the-manifest) with the adjuncts inline | one | Only in a cut-down form |
+
+## The starting point
+
+The recipe's Manifest is made from eight page images, with no adjuncts and no pipeline:
+
+```json
+{
+    "type": "Manifest",
+    "label": { "en": ["The energy index (no OCR yet)"] },
+    "slug": "ocr-recipe",
+    "parent": "https://iiif.dlcs.example/99/collections/root",
+    "paintedResources": [
+        {
+            "asset": { "id": "ocr-recipe_0001", "space": 98765 },
+            "canvasPainting": { "canvasOrder": 0, "label": { "en": ["Page 1"] } }
+        },
+        ...
+    ]
+}
+```
+
+<LinkCard
+  title="💻 Step 0: the starting point"
+  href="https://github.com/dlcs/public-docs/blob/main/dlcs-docs-client/recipes/ocr_existing_manifest/step_00_starting_point.py"
+  description="Works today. Registers the page images and creates the Manifest; re-run it to reset between approaches"
+/>
+
+## Step 1: the OCR process
+
+*Works today.*
+
+The process requests the Manifest. It has API credentials, so it asks for the [API view](../../api-doc/iiif#public-and-api-views):
+
+```
+GET /99/manifests/ocr-recipe
+Host: iiif.dlcs.example
+X-IIIF-CS-Show-Extras: All
+Authorization: <(credentials here)>
+```
+
+The API view is still a valid IIIF Manifest. A process that reads IIIF is not troubled by the extra `@context` or by properties it does not know, such as `paintedResources`, so the first half can ignore them.
+
+For each Canvas in `items`, the process:
+
+1. finds the first image painted onto the Canvas, and that image's IIIF Image API service;
+2. requests the image, for example `{service}/full/max/0/default.jpg`;
+3. runs OCR or handwriting recognition on it;
+4. converts the result to **METS-ALTO** or **hOCR**, if it is not one of those already;
+5. saves the file to an HTTP(S) or S3 location that the platform can fetch from.
+
+The process uses `paintedResources` for one thing: to find out which asset each Canvas belongs to. Each entry names the Canvas it paints in `canvasPainting.canvasId`. For a Canvas the platform created from an asset, that value is the Canvas `id` in `items`:
+
+```json
+{
+    "canvasPainting": {
+        "canvasId": "https://iiif.dlcs.example/99/canvases/kym92uxhoeabb7w8dv509j",
+        "canvasOrder": 0,
+        "label": { "en": ["Page 1"] }
+    },
+    "asset": {
+        "@id": "https://api.dlcs.example/customers/99/spaces/98765/images/ocr-recipe_0001",
+        "id": "ocr-recipe_0001",
+        "space": 98765,
+        ...
+    }
+}
+```
+
+A Canvas that arrived with its own `id` (a Manifest authored elsewhere and then saved to the platform) keeps that `id` in `items`; its entry then has a different, platform-minted `canvasId` and records the authored one as `canvasOriginalId`. So the process matches a Canvas on either property.
+
+The process requires exactly one asset per Canvas, and rejects a Manifest where that is not true (a Canvas with a [Choice](../../api-doc/iiif-manifests#paintedresources-and-canvaspainting) of images, or a Canvas whose image is not a platform asset). It makes this check first, before any OCR is run, so that it never does the work for a Manifest it cannot hand results back for.
+
+At the end of this step the process holds, for each page, a Canvas `id`, an asset, and the location of an OCR file. Everything that follows turns that list into this adjunct on each asset:
+
+```json
+{
+    "id": "alto.xml",
+    "origin": "https://example.org/ocr-output/ocr-recipe/0001.xml",
+    "@type": "Dataset",
+    "mediaType": "text/xml",
+    "profile": "http://www.loc.gov/standards/alto/v3/alto.xsd",
+    "label": { "en": ["OCR text for Page 1"] },
+    "iiifLink": "seeAlso"
+}
+```
+
+<Aside type="note">
+Only **ALTO** adjuncts feed the search index today. hOCR can be attached as an adjunct in the same way, and will be linked from the Canvas, but the text pipeline does not index it.
+</Aside>
+
+<LinkCard
+  title="💻 Step 1: the OCR process"
+  href="https://github.com/dlcs/public-docs/blob/main/dlcs-docs-client/recipes/ocr_existing_manifest/step_01_ocr_process.py"
+  description="Works today. Reads the Manifest, fetches each page image, runs Tesseract, and matches canvases to assets"
+/>
+
+## Approach 1: one adjunct per asset
+
+Talk to the asset API directly. For each page, POST the adjunct to the asset's own `adjuncts` collection:
+
+```
+POST /customers/99/spaces/98765/images/ocr-recipe_0001/adjuncts
+Host: api.dlcs.example
+```
+
+*Works today.* Each request returns `201 Created` with `"ingesting": true`. The platform then fetches the OCR file from its `origin`; poll the adjunct until `ingesting` is `false`.
+
+At this point the adjuncts exist, and the Manifest's API view shows them inside each `paintedResources[].asset`. But the Manifest's canvases have not changed: there is no `seeAlso` on the public Manifest and no search service. A stored Manifest is built when it is saved, and nothing has saved it.
+
+So the last step is to ask the platform to rebuild the Manifest and index the new text:
+
+```
+POST /99/manifests/ocr-recipe/reprocess
+Host: iiif.dlcs.example
+If-Match: "7bf57185362bda7f22640ec0dd3d33c4"
+```
+```json
+{
+    "pipeline": [
+        { "name": "text", "config": { "action": "Index" } }
+    ]
+}
+```
+
+*Proposed ([#680](https://github.com/dlcs/iiif-presentation/issues/680)).* Nothing about the Manifest is sent, only the pipeline to run. The platform rebuilds the Manifest from what it already holds, and progress is then visible in the API view's `pipeline` and `finishedPipelines` properties, as after any save that requests a [pipeline](../../api-doc/pipelines).
+
+<LinkCard
+  title="💻 Approach 1: one adjunct per asset"
+  href="https://github.com/dlcs/public-docs/blob/main/dlcs-docs-client/recipes/ocr_existing_manifest/step_02_approach_1_adjunct_per_asset.py"
+  description="The adjunct requests work today; the reprocess call at the end is proposed"
+/>
+
+## Approach 2: one adjunct batch
+
+The same adjuncts, submitted together to the [adjunct queue](../../api-doc/queues#adjunct-queue). Each member is the adjunct from approach 1 with one more property, `asset`, saying which asset it belongs to:
+
+```
+POST /customers/99/adjunctQueue
+Host: api.dlcs.example
+```
+```json
+{
+    "@context": "http://www.w3.org/ns/hydra/context.jsonld",
+    "@type": "Collection",
+    "member": [
+        {
+            "asset": "https://api.dlcs.example/customers/99/spaces/98765/images/ocr-recipe_0001",
+            "id": "alto.xml",
+            "origin": "https://example.org/ocr-output/ocr-recipe/0001.xml",
+            "@type": "Dataset",
+            "mediaType": "text/xml",
+            "profile": "http://www.loc.gov/standards/alto/v3/alto.xsd",
+            "label": { "en": ["OCR text for Page 1"] },
+            "iiifLink": "seeAlso"
+        },
+        ...
+    ]
+}
+```
+
+*Works today.* The `asset` value can be taken straight from `paintedResources[].asset["@id"]`. The response is an [adjunct batch](../../api-doc/batch#adjunct-batch), which you poll to follow progress:
+
+```json
+{
+    "@id": "https://api.dlcs.example/customers/99/adjunctQueue/batches/444",
+    "@type": "vocab:AdjunctBatch",
+    "count": 8,
+    "completed": 8,
+    "errors": 0,
+    "finished": "2026-12-04T16:32:02Z"
+}
+```
+
+This suits an OCR process better than approach 1 when there are many pages: one request to make, and one resource to watch.
+
+When the batch has finished, refresh the Manifest exactly as in approach 1, with the same *proposed* `reprocess` request.
+
+<LinkCard
+  title="💻 Approach 2: one adjunct batch"
+  href="https://github.com/dlcs/public-docs/blob/main/dlcs-docs-client/recipes/ocr_existing_manifest/step_03_approach_2_adjunct_batch.py"
+  description="The batch works today; the reprocess call at the end is proposed"
+/>
+
+<Aside type="note" title="Refreshing the Manifest today">
+Until `reprocess` exists, the Manifest can be refreshed after approach 1 or 2 by saving it again in the cut-down form described under approach 3, without the `adjuncts` property. The recipe's `refresh_today.py` does this.
+</Aside>
+
+## Approach 3: update the Manifest
+
+Do everything through the Manifest, with no calls to the asset API. This is the same mechanism the [searchable Manifest recipe](../searchable-manifest) uses at creation, applied to a Manifest that already exists:
+
+1. GET the API view, and keep its `ETag`.
+2. In each `paintedResources` entry, add the adjunct to the asset's `adjuncts` array, keeping the adjuncts that are already there.
+3. Add the `pipeline` property.
+4. PUT the whole Manifest back, with the ETag in `If-Match`.
+
+```json
+{
+    "id": "https://iiif.dlcs.example/99/manifests/ocr-recipe",
+    "type": "Manifest",
+    "items": [ ... the canvases, exactly as fetched ... ],
+    "paintedResources": [
+        {
+            "canvasPainting": { ... as fetched ... },
+            "asset": {
+                ... as fetched ...,
+                "adjuncts": [
+                    {
+                        "id": "alto.xml",
+                        "origin": "https://example.org/ocr-output/ocr-recipe/0001.xml",
+                        "@type": "Dataset",
+                        "mediaType": "text/xml",
+                        "profile": "http://www.loc.gov/standards/alto/v3/alto.xsd",
+                        "label": { "en": ["OCR text for Page 1"] },
+                        "iiifLink": "seeAlso"
+                    }
+                ]
+            }
+        },
+        ...
+    ],
+    "pipeline": [
+        { "name": "text", "config": { "action": "Index" } }
+    ]
+}
+```
+
+<Aside type="danger" title="The adjuncts array replaces">
+The `adjuncts` array you send for an asset **replaces** that asset's adjuncts. An adjunct the asset already has, and that you leave out of the array, is deleted. Always start from the array in the API view and add to it. Leaving the `adjuncts` property out altogether leaves the asset's adjuncts alone.
+</Aside>
+
+*Proposed ([#661](https://github.com/dlcs/iiif-presentation/issues/661)).* Today this PUT is rejected with `400 Bad Request`, "Canvas painting with id … cannot contain an annotation body". The canvases in the API view carry the painting annotations the platform generated, and an update does not accept those back alongside `paintedResources`.
+
+<LinkCard
+  title="💻 Approach 3: update the Manifest"
+  href="https://github.com/dlcs/public-docs/blob/main/dlcs-docs-client/recipes/ocr_existing_manifest/step_04_approach_3_update_manifest.py"
+  description="Proposed. The straightforward GET, modify, PUT round trip — returns 400 today"
+/>
+
+### Approach 3 as it works today
+
+The update succeeds if the body is cut down before the PUT:
+
+- each Canvas in `items` becomes an empty placeholder, `{ "id": ..., "type": "Canvas" }`;
+- each `paintedResources` entry carries only the asset's `id` and `space`, its `adjuncts`, and the properties of `canvasPainting` that place it (`canvasId`, `canvasOrder`, and `choiceOrder`, `label` and `target` where present);
+- each adjunct the asset already has is cut down to the properties that can be sent (`id`, `origin` or `externalId`, `@type`, `mediaType`, `iiifLink` and so on), and kept in the array.
+
+```json
+{
+    "items": [
+        { "id": "https://iiif.dlcs.example/99/canvases/kym92uxhoeabb7w8dv509j", "type": "Canvas" },
+        ...
+    ],
+    "paintedResources": [
+        {
+            "asset": {
+                "id": "ocr-recipe_0001",
+                "space": 98765,
+                "adjuncts": [ { "id": "alto.xml", ... } ]
+            },
+            "canvasPainting": {
+                "canvasId": "https://iiif.dlcs.example/99/canvases/kym92uxhoeabb7w8dv509j",
+                "canvasOrder": 0,
+                "label": { "en": ["Page 1"] }
+            }
+        },
+        ...
+    ],
+    "pipeline": [
+        { "name": "text", "config": { "action": "Index" } }
+    ]
+}
+```
+
+This returns `202 Accepted`. The adjuncts are created, adjuncts the assets already had are kept, the Canvas `id`s are unchanged, and the pipeline finishes `Completed`. It is a workaround and not the recipe, because the process has to know which parts of the Manifest to throw away, and anything else on the canvases would have to be put back by hand. As written it assumes every painted resource is a platform asset.
+
+<LinkCard
+  title="💻 Approach 3 as it works today"
+  href="https://github.com/dlcs/public-docs/blob/main/dlcs-docs-client/recipes/ocr_existing_manifest/step_04b_approach_3_today.py"
+  description="Works today. The same single update, with canvases as placeholders and paintedResources reduced"
+/>
+
+## The result
+
+Whichever approach is used, the public Manifest ends up with the OCR linked from every Canvas:
+
+```json
+"seeAlso": [
+    {
+        "id": "https://dlcs.example/adjuncts/99/98765/ocr-recipe_0001/alto.xml",
+        "type": "Dataset",
+        "profile": "http://www.loc.gov/standards/alto/v3/alto.xsd",
+        "label": { "en": ["OCR text for Page 1"] },
+        "format": "text/xml"
+    }
+]
+```
+
+and with a IIIF Content Search 2 service at Manifest level, as described in the [searchable Manifest recipe](../searchable-manifest#step-4-search-it).
+
+## Open questions this recipe raises
+
+These are for the platform team, and are the reason the recipe is published as a draft.
+
+- **`reprocess` (#680):** the path, the use of `If-Match`, and the response are taken from the issue and are not final. Should the response be `202 Accepted` with the API view, as for an update that requests a pipeline?
+- **What the round trip must accept (#661):** approach 3 sends back, unchanged, canvases with generated painting annotations and `paintedResources` entries whose `asset` is the full expanded asset. Which of those should the platform ignore, and which should it compare with what it would generate?
+- **Adjuncts in a round trip:** the `adjuncts` array replaces the asset's adjuncts, so a client must send back the ones it wants to keep. The API view returns them with read-only properties (`@id`, `publicId`, `size`, `batch` and so on). Should the round trip accept those as they are, so that a client can add one adjunct without first stripping the others? And is replace-by-omission the right default for a process that only wants to add?
+- **Recreating a Manifest mints new Canvas `id`s.** An OCR process that keys its results by Canvas `id` must read the Manifest again after any delete and recreate.
