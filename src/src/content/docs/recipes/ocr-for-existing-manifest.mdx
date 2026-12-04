@@ -130,7 +130,7 @@ At the end of this step the process holds, for each page, a Canvas `id`, an asse
 ```
 
 <Aside type="note">
-The text pipeline indexes both **ALTO** and **hOCR**. This recipe's samples use ALTO. For hOCR, give the adjunct a `mediaType` or `profile` that contains `hocr` (for example `text/vnd.hocr+html`), which is how the pipeline recognises the format.
+The text pipeline indexes both **ALTO** and **hOCR**, and search hits are highlighted on the page for either. This recipe's samples use ALTO. The pipeline recognises hOCR from the adjunct's metadata: give it a `mediaType` that contains `hocr` (for example `text/vnd.hocr+html`), or a `label` that includes the word "hOCR". A plain-text adjunct is linked from the Canvas but is not indexed.
 </Aside>
 
 <LinkCard
