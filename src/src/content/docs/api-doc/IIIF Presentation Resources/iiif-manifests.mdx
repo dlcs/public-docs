@@ -224,7 +224,7 @@ While ingest is in progress, the Manifest's API view carries the `ingesting` pro
 }
 ```
 
-`total` counts all the Manifest's assets — including existing ones, which are already finished. `finished` counts assets no longer ingesting, *including* any that errored; `errors` counts assets whose ingest failed (inspect the expanded `asset` entries for the `error` detail). Poll the Manifest until ingest completes — the `ingesting` property disappears when nothing is in flight — and the public view then paints each canvas with a parameterised request to the asset's image service, exactly as if the platform had built the IIIF by hand.
+`total` counts all the Manifest's assets — including existing ones, which are already finished. `finished` counts assets no longer ingesting, *including* any that errored; `errors` counts assets whose ingest failed (inspect the expanded `asset` entries for the `error` detail). Poll the Manifest until ingest completes — the `ingesting` property disappears when nothing is in flight. While it is in progress the API view is returned with `202 Accepted` and no `ETag`, so the Manifest can't be updated or deleted yet; see [ETags and If-Match](../iiif#etags-and-if-match). Once ingest completes, the public view paints each canvas with a parameterised request to the asset's image service, exactly as if the platform had built the IIIF by hand.
 
 ### Mixing items and paintedResources
 
@@ -233,7 +233,7 @@ You can supply both `items` and `paintedResources` in one create. The platform m
 <LinkCard
   title="💻 Create a Manifest from assets"
   href="https://github.com/dlcs/public-docs/blob/main/dlcs-docs-client/p24_iiif_manifests/manifest_from_assets.py"
-  description="Build a manifest from existing assets plus one new registration, and poll ingesting until it completes"
+  description="Build a manifest from existing assets plus one new registration, and poll ingesting until it completes (202 with no ETag, then 200 with one)"
 />
 
 ## Updating a Manifest
