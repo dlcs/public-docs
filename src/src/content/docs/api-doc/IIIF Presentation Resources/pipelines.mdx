@@ -37,7 +37,7 @@ A create with a pipeline returns `202 Accepted`, and the pipeline's progress is 
 ]
 ```
 
-While a pipeline is pending, the Manifest is held in staging: **its public URL returns 404 until the pipeline completes**, so the public never sees a half-enriched Manifest. On completion the entry moves from `pipeline` to `finishedPipelines`, with `finished` set and a final `status` — `Completed` when text was indexed, or `CompletedNoOperation` with `"warning": "No text resources found"` when the Manifest's assets had no text to index. A failed job carries `error` instead.
+While a pipeline is pending, the Manifest is held in staging: **its public URL returns 404 until the pipeline completes**, so the public never sees a half-enriched Manifest. For the same period the API view is returned with `202 Accepted` and no `ETag`, so the Manifest can't be updated or deleted; see [ETags and If-Match](../iiif#etags-and-if-match). On completion the entry moves from `pipeline` to `finishedPipelines`, with `finished` set and a final `status` — `Completed` when text was indexed, or `CompletedNoOperation` with `"warning": "No text resources found"` when the Manifest's assets had no text to index. A failed job carries `error` instead.
 
 ### The search service
 

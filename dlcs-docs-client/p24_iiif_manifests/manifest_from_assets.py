@@ -40,18 +40,23 @@ manifest = {
 
 r = put_iiif_resource(f"/{customer}/manifests/docs-manifest-from-assets", manifest)
 print(f"Create returned {r.status_code} (202 = accepted, ingest in progress)")
+print("ETag on the 202 response:", r.headers.get("ETag"))  # None: not editable yet
 manifest_space = r.json()["space"]
 print("The manifest's on-demand space:", manifest_space)
 print("ingesting:", r.json().get("ingesting"))
 print()
 
-# Poll the manifest until the ingesting property disappears
+# Poll the manifest until the ingesting property disappears. While ingest is
+# in progress the API view is 202 with NO ETag - the manifest can't be edited
+# until it finishes, when it becomes 200 with an ETag.
 while True:
     r = get_iiif_resource(f"/{customer}/manifests/docs-manifest-from-assets")
     ingesting = r.json().get("ingesting")
     print("poll - ingesting:", ingesting)
     if not ingesting:
+        assert r.status_code == 200 and "ETag" in r.headers
         break
+    assert r.status_code == 202 and "ETag" not in r.headers
     time.sleep(5)
 print()
 

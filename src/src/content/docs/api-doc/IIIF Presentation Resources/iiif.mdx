@@ -232,12 +232,13 @@ A hierarchical PUT to a path where a resource already exists always updates *tha
 
 Concurrency control uses ETags, and the rules are strict:
 
-- Every API-view GET returns an `ETag` header. A GET with `If-None-Match` returns `304 Not Modified` when the resource is unchanged.
+- An API-view GET returns an `ETag` header **only when the resource can be edited**. A Manifest with background work in progress (assets still ingesting, or a [pipeline](../pipelines) pending) returns `202 Accepted` instead of `200`, with **no `ETag`**. The same is true of a create or update that returns `202`. Because updates and DELETEs require `If-Match`, the Manifest cannot be modified until that work finishes: poll the API view until it returns `200`, and use the `ETag` from that response.
+- A GET with `If-None-Match` returns `304 Not Modified` when the resource is unchanged.
 - A PUT that **creates** must NOT send `If-Match`. If it does: `412 Precondition Failed`, "ETag should not be included in request when inserting via PUT".
 - A PUT that **updates** must send `If-Match` with the current ETag. Missing or stale: `412 Precondition Failed`, "ETag does not match".
 - A **DELETE** must send `If-Match` with the current ETag, with the same 412 behaviour.
 
-So every conditional-request violation is a 412 — the create/update distinction is made by whether the resource already exists at the request URL, and the If-Match rules follow from that. The same rules apply to PUTs of hierarchical URLs. A creating PUT returns `201 Created`; an updating PUT returns `200 OK` with the updated resource and a fresh `ETag`; a successful DELETE returns `204 No Content`.
+So every conditional-request violation is a 412 — the create/update distinction is made by whether the resource already exists at the request URL, and the If-Match rules follow from that. The same rules apply to PUTs of hierarchical URLs. A creating PUT returns `201 Created`; an updating PUT returns `200 OK` with the updated resource and a fresh `ETag` (or `202 Accepted` with no `ETag`, if the update starts background work); a successful DELETE returns `204 No Content`.
 
 <LinkCard
   title="💻 Manifest lifecycle: create, read, update, delete"
@@ -289,7 +290,7 @@ All operations except the public GETs require credentials, and **every write to 
 | GET | hierarchical | no | — | public IIIF view | 200 | 404 |
 | GET | flat | no | — | redirect to hierarchical | 303 | 404 |
 | GET | hierarchical | yes | — | redirect to flat | 303 | 404 |
-| GET | flat | yes | (`If-None-Match`) | API view + `ETag` | 200, 304 | 401, 404 |
+| GET | flat | yes | (`If-None-Match`) | API view + `ETag` (none on 202) | 200, 202†, 304 | 401, 404 |
 | GET | root `/search?label=` | yes | — | search-across | 200 | 400, 401 |
 | POST | flat container | yes | — | create; minted id in `Location` | 201 / 202* | 400, 401, 403, 409 |
 | PUT | flat, new id | yes | **absent** | create at your chosen id | 201 / 202* | 400, 401, 403, 409, 412 |
@@ -301,7 +302,9 @@ All operations except the public GETs require credentials, and **every write to 
 
 The URL forms are as described in [URLs: hierarchical and flat](#urls-hierarchical-and-flat); "flat container" means `/99/collections` or `/99/manifests`, and the search URL is `/99/collections/root/search?label={terms}`.
 
-\* A create returns `201`, or `202 Accepted` for a Manifest that registers new assets, with ingest still in progress (see [IIIF Manifests](../iiif-manifests)).
+\* A create returns `201`, or `202 Accepted` for a Manifest that registers new assets, with ingest still in progress (see [IIIF Manifests](../iiif-manifests)); no `ETag` is returned until that work completes.
+
+† A Manifest's API view is returned with `202 Accepted` and no `ETag` while assets are ingesting or a pipeline is pending; see [ETags and If-Match](#etags-and-if-match).
 
 Notes on the error columns:
 
